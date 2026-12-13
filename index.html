@@ -43,7 +43,7 @@
         html { scroll-behavior: smooth; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -57,74 +57,75 @@
 </head>
 <body class="bg-[#FAFAFA] text-novah-black font-sans antialiased selection:bg-novah-black selection:text-white flex flex-col min-h-screen">
 
-    <!-- BARRA DE ANÚNCIOS SUPERIOR -->
-    <div class="bg-novah-black text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
-        FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299 • USE O CUPOM <span class="underline font-bold text-amber-300">NOVAH10</span> PARA 10% OFF
-    </div>
-
-    <!-- HEADER & NAVEGAÇÃO -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-novah-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
-                
-                <!-- Botão Menu Mobile -->
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 -ml-2 text-zinc-700 hover:text-black rounded-lg" aria-label="Menu">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-
-                <!-- Logo NOVAH Store -->
-                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2 group">
-                    <div class="w-8 h-8 bg-novah-black text-white rounded-lg flex items-center justify-center font-display font-extrabold text-lg tracking-tighter group-hover:scale-105 transition-transform">
-                        N
-                    </div>
-                    <span class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-novah-black">
-                        NOVAH<span class="font-light text-zinc-400">Store</span>
-                    </span>
-                </a>
-
-                <!-- Navegação Desktop -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-600">
-                    <button onclick="navigateTo('home')" class="nav-link hover:text-black transition-colors py-2" data-page="home">Início</button>
-                    <button onclick="navigateTo('catalog')" class="nav-link hover:text-black transition-colors py-2" data-page="catalog">Catálogo</button>
-                    <button onclick="navigateTo('catalog', { filterNew: true })" class="nav-link hover:text-black transition-colors py-2 flex items-center gap-1.5">
-                        Lançamentos
-                        <span class="bg-black text-white text-[10px] px-1.5 py-0.5 rounded-full font-semibold">NEW</span>
-                    </button>
-                    <button onclick="navigateTo('about')" class="nav-link hover:text-black transition-colors py-2" data-page="about">Sobre & Contato</button>
-                </nav>
-
-                <!-- Busca + Carrinho -->
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <!-- Barra de Busca Desktop -->
-                    <div class="hidden sm:flex items-center bg-zinc-100 rounded-full px-3.5 py-2 border border-transparent focus-within:border-zinc-300 focus-within:bg-white transition-all w-48 lg:w-64">
-                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 mr-2 shrink-0"></i>
-                        <input type="text" id="desktopSearchInput" oninput="handleSearch(this.value)" placeholder="Buscar produtos..." class="bg-transparent text-sm w-full focus:outline-none text-zinc-800 placeholder-zinc-400">
-                    </div>
-
-                    <!-- Botão Busca Mobile -->
-                    <button onclick="toggleMobileSearch()" class="sm:hidden p-2 text-zinc-700 hover:bg-zinc-100 rounded-full" aria-label="Buscar">
-                        <i data-lucide="search" class="w-5 h-5"></i>
-                    </button>
-
-                    <!-- Botão Carrinho -->
-                    <button onclick="toggleCartDrawer(true)" class="relative p-2.5 text-zinc-800 hover:bg-zinc-100 rounded-full transition-colors" aria-label="Carrinho">
-                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                        <span id="headerCartBadge" class="absolute -top-0.5 -right-0.5 bg-novah-black text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm transition-transform">
-                            0
-                        </span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Barra de Busca Mobile Expansível -->
-            <div id="mobileSearchBar" class="hidden sm:hidden pb-3">
-                <div class="flex items-center bg-zinc-100 rounded-xl px-3.5 py-2.5">
-                    <i data-lucide="search" class="w-4 h-4 text-zinc-400 mr-2"></i>
-                    <input type="text" id="mobileSearchInput" oninput="handleSearch(this.value)" placeholder="O que você procura na NOVAH?" class="bg-transparent text-sm w-full focus:outline-none">
-                </div>
-            </div>
+    <!-- HEADER & BARRA DE ANÚNCIOS FIXOS NO TOPO (DESKTOP & MOBILE) -->
+    <div class="sticky top-0 z-40 w-full shadow-xs">
+        <!-- BARRA DE ANÚNCIOS SUPERIOR -->
+        <div class="bg-novah-black text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+            FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299 • USE O CUPOM <span class="underline font-bold text-amber-300">NOVAH10</span> PARA 10% OFF
         </div>
-    </header>
+
+        <!-- HEADER & NAVEGAÇÃO -->
+        <header class="bg-white/95 backdrop-blur-md border-b border-novah-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                    <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 -ml-2 text-zinc-700 hover:text-black rounded-lg" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+
+                    <!-- Logo NOVAH Store -->
+                    <a href="#home" onclick="event.preventDefault(); navigateTo('home')" class="flex items-center gap-2 group shrink-0">
+                        <div class="w-8 h-8 bg-novah-black text-white rounded-lg flex items-center justify-center font-display font-extrabold text-lg tracking-tighter group-hover:scale-105 transition-transform">
+                            N
+                        </div>
+                        <span class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-novah-black">
+                            NOVAH<span class="font-light text-zinc-400">Store</span>
+                        </span>
+                    </a>
+
+                    <!-- Navegação Desktop -->
+                    <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-600">
+                        <button type="button" onclick="navigateTo('home')" class="nav-link hover:text-black transition-colors py-2" data-page="home">Início</button>
+                        <button type="button" onclick="navigateTo('catalog')" class="nav-link hover:text-black transition-colors py-2" data-page="catalog">Catálogo</button>
+                        <button type="button" onclick="navigateTo('catalog', { filterNew: true })" class="nav-link hover:text-black transition-colors py-2 flex items-center gap-1.5">
+                            Lançamentos
+                            <span class="bg-black text-white text-[10px] px-1.5 py-0.5 rounded-full font-semibold">NEW</span>
+                        </button>
+                        <button type="button" onclick="navigateTo('about')" class="nav-link hover:text-black transition-colors py-2" data-page="about">Sobre & Contato</button>
+                    </nav>
+
+                    <!-- Busca + Carrinho -->
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <!-- Barra de Busca Desktop -->
+                        <div class="hidden sm:flex items-center bg-zinc-100 rounded-full px-3.5 py-2 border border-transparent focus-within:border-zinc-300 focus-within:bg-white transition-all w-48 lg:w-64">
+                            <i data-lucide="search" class="w-4 h-4 text-zinc-400 mr-2 shrink-0"></i>
+                            <input type="text" id="desktopSearchInput" oninput="handleSearch(this.value)" placeholder="Buscar produtos..." class="bg-transparent text-sm w-full focus:outline-none text-zinc-800 placeholder-zinc-400">
+                        </div>
+
+                        <!-- Botão Busca Mobile -->
+                        <button type="button" onclick="toggleMobileSearch()" class="sm:hidden p-2 text-zinc-700 hover:bg-zinc-100 rounded-full" aria-label="Buscar">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </button>
+
+                        <!-- Botão Carrinho -->
+                        <button type="button" onclick="toggleCartDrawer(true)" class="relative p-2.5 text-zinc-800 hover:bg-zinc-100 rounded-full transition-colors" aria-label="Carrinho">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            <span id="headerCartBadge" class="absolute -top-0.5 -right-0.5 bg-novah-black text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm transition-transform">
+                                0
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de Busca Mobile Expansível -->
+                <div id="mobileSearchBar" class="hidden sm:hidden pb-3 px-1">
+                    <div class="flex items-center bg-zinc-100 rounded-xl px-3.5 py-2.5">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 mr-2"></i>
+                        <input type="text" id="mobileSearchInput" oninput="handleSearch(this.value)" placeholder="O que você procura na NOVAH?" class="bg-transparent text-sm w-full focus:outline-none">
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
 
     <!-- MENU LATERAL MOBILE -->
     <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-xs" onclick="toggleMobileMenu()"></div>
@@ -132,24 +133,24 @@
         <div>
             <div class="flex items-center justify-between pb-6 border-b border-zinc-100">
                 <span class="font-display font-extrabold text-xl">NOVAH<span class="font-light text-zinc-400">Store</span></span>
-                <button onclick="toggleMobileMenu()" class="p-2 text-zinc-500 hover:text-black rounded-lg">
+                <button type="button" onclick="toggleMobileMenu()" class="p-2 text-zinc-500 hover:text-black rounded-lg">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <nav class="flex flex-col space-y-4 mt-6 text-base font-medium">
-                <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                <button type="button" onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
                     Início <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
                 </button>
-                <button onclick="navigateTo('catalog'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                <button type="button" onclick="navigateTo('catalog'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
                     Catálogo Completo <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
                 </button>
-                <button onclick="navigateTo('catalog', { filterNew: true }); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                <button type="button" onclick="navigateTo('catalog', { filterNew: true }); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
                     Lançamentos <span class="bg-black text-white text-xs px-2 py-0.5 rounded-full">Novo</span>
                 </button>
-                <button onclick="navigateTo('cart'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                <button type="button" onclick="navigateTo('cart'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
                     Meu Carrinho <i data-lucide="shopping-bag" class="w-4 h-4 text-zinc-400"></i>
                 </button>
-                <button onclick="navigateTo('about'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                <button type="button" onclick="navigateTo('about'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
                     Sobre & Contato <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
                 </button>
             </nav>
@@ -162,58 +163,49 @@
 
     <!-- ÁREA PRINCIPAL DINÂMICA (SPA CONTAINER) -->
     <main id="appContainer" class="flex-grow">
-        <!-- O conteúdo das páginas (Home, Catálogo, Carrinho, Checkout, Sucesso, Sobre) será renderizado aqui -->
+        <!-- O conteúdo das páginas será renderizado aqui -->
     </main>
 
     <!-- CARRINHO LATERAL (SLIDE-OVER DRAWER) -->
     <div id="cartDrawerOverlay" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-xs transition-opacity" onclick="toggleCartDrawer(false)"></div>
     <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
-        <!-- Header Drawer -->
         <div class="px-6 py-5 border-b border-zinc-100 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                 <h2 class="font-display font-bold text-lg">Sua Sacola</h2>
                 <span id="drawerItemCount" class="text-xs bg-zinc-100 text-zinc-700 font-semibold px-2.5 py-0.5 rounded-full">0 itens</span>
             </div>
-            <button onclick="toggleCartDrawer(false)" class="p-2 text-zinc-400 hover:text-black rounded-lg transition-colors">
+            <button type="button" onclick="toggleCartDrawer(false)" class="p-2 text-zinc-400 hover:text-black rounded-lg transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <!-- Barra de Progresso Frete Grátis -->
         <div id="freeShippingBar" class="bg-zinc-50 px-6 py-3 border-b border-zinc-100 text-xs"></div>
-
-        <!-- Lista de Itens do Drawer -->
         <div id="cartDrawerItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-        <!-- Footer Drawer -->
         <div id="cartDrawerFooter" class="p-6 border-t border-zinc-100 bg-zinc-50/70 space-y-4"></div>
     </aside>
 
-    <!-- MODAL DE DETALHES DO PRODUTO (CORRIGIDO PARA MOBILE + GALERIA FOTOS E VÍDEOS) -->
-    <div id="productModal" class="fixed inset-0 z-50 hidden items-start md:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-xs overflow-y-auto" onclick="if(event.target === this) closeProductModal()">
-        <div class="bg-white sm:rounded-3xl max-w-5xl w-full min-h-screen sm:min-h-0 overflow-hidden shadow-2xl relative animate-fade-in sm:my-8 flex flex-col">
-            
-            <!-- Barra Superior Fixa no Mobile para Fechar/Voltar com alto contraste -->
-            <div class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-b border-zinc-200 md:hidden shadow-xs">
-                <button type="button" onclick="closeProductModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 bg-zinc-100 hover:bg-zinc-200 active:scale-95 px-3.5 py-2 rounded-full transition-all">
+    <!-- MODAL DE DETALHES DO PRODUTO (TOPO E RODAPÉ FIXOS NO DESKTOP & MOBILE + VÍDEO PRIMEIRO) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center sm:p-4 bg-black/75 backdrop-blur-xs" onclick="if(event.target === this) closeProductModal()">
+        <div class="bg-white sm:rounded-3xl max-w-5xl w-full h-[100dvh] sm:h-auto sm:max-h-[90vh] overflow-hidden shadow-2xl relative animate-fade-in flex flex-col">
+
+            <!-- Barra Superior Fixa em TODAS as Telas (Mobile & Desktop) com Voltar e X -->
+            <div class="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 py-3.5 bg-white/95 backdrop-blur-md border-b border-zinc-200 shrink-0">
+                <button type="button" onclick="closeProductModal()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-zinc-900 bg-zinc-100 hover:bg-zinc-200 active:scale-95 px-4 py-2 rounded-full transition-all">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                    Voltar à Loja
+                    Voltar
                 </button>
-                <span class="text-xs font-semibold text-zinc-400">Detalhes do Produto</span>
-                <button type="button" onclick="closeProductModal()" aria-label="Fechar detalhes" class="w-9 h-9 bg-novah-black text-white rounded-full flex items-center justify-center shadow-md active:scale-95 transition-transform">
+                <span class="text-xs sm:text-sm font-semibold text-zinc-500">Detalhes do Produto</span>
+                <button type="button" onclick="closeProductModal()" aria-label="Fechar detalhes" class="w-9 h-9 sm:w-10 sm:h-10 bg-novah-black hover:bg-zinc-800 text-white rounded-full flex items-center justify-center shadow-md active:scale-95 transition-all">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- Botão Fechar Flutuante Desktop -->
-            <button type="button" onclick="closeProductModal()" aria-label="Fechar detalhes" class="hidden md:flex absolute top-4 right-4 z-30 w-10 h-10 bg-white/95 hover:bg-black hover:text-white text-zinc-900 rounded-full items-center justify-center shadow-lg border border-zinc-200 transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
+            <!-- Área Central Rolável -->
+            <div id="productModalContent" class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2"></div>
 
-            <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2">
-                <!-- Conteúdo injetado dinamicamente -->
-            </div>
+            <!-- Barra Inferior Fixa em TODAS as Telas (Mobile & Desktop) para Adicionar ao Carrinho -->
+            <div id="productModalFooter" class="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-zinc-200 px-4 sm:px-6 py-3.5 shrink-0 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]"></div>
         </div>
     </div>
 
@@ -243,20 +235,20 @@
                 <div>
                     <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Navegação</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Início</button></li>
-                        <li><button onclick="navigateTo('catalog')" class="hover:text-white transition-colors">Catálogo Completo</button></li>
-                        <li><button onclick="navigateTo('catalog', { category: 'Moda' })" class="hover:text-white transition-colors">Vestuário & Moda</button></li>
-                        <li><button onclick="navigateTo('catalog', { category: 'Tech' })" class="hover:text-white transition-colors">Tech & Lifestyle</button></li>
+                        <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition-colors">Início</button></li>
+                        <li><button type="button" onclick="navigateTo('catalog')" class="hover:text-white transition-colors">Catálogo Completo</button></li>
+                        <li><button type="button" onclick="navigateTo('catalog', { category: 'Moda' })" class="hover:text-white transition-colors">Vestuário & Moda</button></li>
+                        <li><button type="button" onclick="navigateTo('catalog', { category: 'Tech' })" class="hover:text-white transition-colors">Tech & Lifestyle</button></li>
                     </ul>
                 </div>
 
                 <div>
                     <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Ajuda & Suporte</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><button onclick="navigateTo('about')" class="hover:text-white transition-colors">Sobre & Contato</button></li>
-                        <li><button onclick="showToast('Política de troca: 30 dias grátis!', 'info')" class="hover:text-white transition-colors">Trocas e Devoluções</button></li>
-                        <li><button onclick="showToast('Envios em até 24h úteis para todo Brasil.', 'info')" class="hover:text-white transition-colors">Prazos de Entrega</button></li>
-                        <li><button onclick="navigateTo('cart')" class="hover:text-white transition-colors">Minha Sacola</button></li>
+                        <li><button type="button" onclick="navigateTo('about')" class="hover:text-white transition-colors">Sobre & Contato</button></li>
+                        <li><button type="button" onclick="showToast('Política de troca: 30 dias grátis!', 'info')" class="hover:text-white transition-colors">Trocas e Devoluções</button></li>
+                        <li><button type="button" onclick="showToast('Envios em até 24h úteis para todo Brasil.', 'info')" class="hover:text-white transition-colors">Prazos de Entrega</button></li>
+                        <li><button type="button" onclick="navigateTo('cart')" class="hover:text-white transition-colors">Minha Sacola</button></li>
                     </ul>
                 </div>
 
@@ -293,12 +285,13 @@
             currency: 'BRL',
             freeShippingThreshold: 299.00,
             defaultShippingCost: 24.90,
+            catalogPageSize: 4, // Quantidade exibida inicialmente e revelada por clique em "Carregar mais produtos"
             coupons: {
-                'NOVAH10': 0.10,    // 10% de desconto
-                'BEMVINDO15': 0.15  // 15% de desconto
+                'NOVAH10': 0.10,
+                'BEMVINDO15': 0.15
             },
             mercadoPago: {
-                publicKey: 'TEST-00000000-0000-0000-0000-000000000000', // Substitua pela sua Public Key
+                publicKey: 'TEST-00000000-0000-0000-0000-000000000000',
                 checkoutPreferenceEndpoint: '/api/mercadopago/create-preference',
                 transparentPaymentEndpoint: '/api/mercadopago/process-payment',
                 webhookNotificationUrl: 'https://sualoja.com.br/api/webhooks/mercadopago'
@@ -311,12 +304,13 @@
 
         /**
          * ============================================================================
-         * 2. CATÁLOGO DE PRODUTOS COM SUPORTE A MÚLTIPLAS FOTOS E VÍDEOS (ARRAY MEDIA)
+         * 2. CATÁLOGO COMPLETO DE PRODUTOS (12 ITENS COM FOTOS, VÍDEOS E TAGS/SKU)
          * ============================================================================
          */
         const INITIAL_PRODUCTS = [
             {
                 id: 'prod_01',
+                sku: 'NVH-JK-001',
                 name: 'Jaqueta Corta-Vento Minimalist Noir',
                 category: 'Moda',
                 price: 349.90,
@@ -325,6 +319,7 @@
                 featured: true,
                 rating: 4.9,
                 reviews: 128,
+                tags: ['jaqueta', 'corta vento', 'impermeavel', 'noir', 'urbano', 'inverno'],
                 image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80' },
@@ -338,6 +333,7 @@
             },
             {
                 id: 'prod_02',
+                sku: 'NVH-HP-002',
                 name: 'Fone Over-Ear ANC Studio Pro',
                 category: 'Tech',
                 price: 589.00,
@@ -346,6 +342,7 @@
                 featured: true,
                 rating: 4.8,
                 reviews: 94,
+                tags: ['fone', 'headphone', 'anc', 'bluetooth', 'audio', 'musica', 'estudio'],
                 image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80' },
@@ -359,6 +356,7 @@
             },
             {
                 id: 'prod_03',
+                sku: 'NVH-WT-003',
                 name: 'Relógio Cronógrafo Chrono Carbon',
                 category: 'Acessórios',
                 price: 459.90,
@@ -367,6 +365,7 @@
                 featured: true,
                 rating: 4.9,
                 reviews: 210,
+                tags: ['relogio', 'cronografo', 'aco', 'couro', 'classico', 'luxo'],
                 image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80' },
@@ -379,6 +378,7 @@
             },
             {
                 id: 'prod_04',
+                sku: 'NVH-SN-004',
                 name: 'Tênis Urbano Runner Cloud White',
                 category: 'Moda',
                 price: 389.90,
@@ -387,6 +387,7 @@
                 featured: true,
                 rating: 4.7,
                 reviews: 85,
+                tags: ['tenis', 'sneaker', 'runner', 'branco', 'couro', 'conforto'],
                 image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80' },
@@ -399,6 +400,7 @@
             },
             {
                 id: 'prod_05',
+                sku: 'NVH-BG-005',
                 name: 'Mochila Executiva Impermeável Nomad',
                 category: 'Acessórios',
                 price: 279.90,
@@ -407,6 +409,7 @@
                 featured: false,
                 rating: 4.8,
                 reviews: 156,
+                tags: ['mochila', 'notebook', 'trabalho', 'viagem', 'impermeavel'],
                 image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80' },
@@ -419,6 +422,7 @@
             },
             {
                 id: 'prod_06',
+                sku: 'NVH-SW-006',
                 name: 'Smartwatch Series V AMOLED',
                 category: 'Tech',
                 price: 499.00,
@@ -427,6 +431,7 @@
                 featured: false,
                 rating: 4.6,
                 reviews: 73,
+                tags: ['smartwatch', 'relogio inteligente', 'amoled', 'gps', 'fitness', 'saude'],
                 image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=80' },
@@ -439,6 +444,7 @@
             },
             {
                 id: 'prod_07',
+                sku: 'NVH-GL-007',
                 name: 'Óculos de Sol Acetato Frame Tortoise',
                 category: 'Acessórios',
                 price: 219.90,
@@ -447,6 +453,7 @@
                 featured: false,
                 rating: 4.9,
                 reviews: 64,
+                tags: ['oculos', 'sol', 'polarizado', 'uv400', 'acetato', 'verao'],
                 image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80' },
@@ -459,6 +466,7 @@
             },
             {
                 id: 'prod_08',
+                sku: 'NVH-TS-008',
                 name: 'Camiseta Heavyweight Cotton Boxy',
                 category: 'Moda',
                 price: 139.90,
@@ -467,21 +475,106 @@
                 featured: false,
                 rating: 4.8,
                 reviews: 312,
+                tags: ['camiseta', 'algodao', 'boxy', 'oversized', 'basica', 'peruano'],
                 image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
                 media: [
                     { type: 'image', url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80' },
-                    { type: 'video', url: 'https://assets.mixkit.co/videos/preview/mixkit-man-in-a-white-t-shirt-posing-for-a-photo-42882-large.mp4', poster: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80' },
-                    { type: 'image', url: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80' }
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80' },
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=80' }
                 ],
                 sizes: ['P', 'M', 'G', 'GG'],
                 colors: ['Branco Puro', 'Preto Estonado', 'Off-White'],
                 description: 'Malha 100% algodão peruano de alta gramatura (240g/m²), caimento oversized e gola canelada reforçada.'
+            },
+            {
+                id: 'prod_09',
+                sku: 'NVH-SP-009',
+                name: 'Caixa de Som Portátil Pulse Acoustic',
+                category: 'Tech',
+                price: 329.90,
+                oldPrice: 389.90,
+                isNew: true,
+                featured: false,
+                rating: 4.7,
+                reviews: 52,
+                tags: ['caixa de som', 'speaker', 'bluetooth', 'portatil', 'som 360', 'audio'],
+                image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80',
+                media: [
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80' },
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=900&q=80' }
+                ],
+                sizes: ['Único'],
+                colors: ['Preto Matte', 'Cinza Espacial'],
+                description: 'Som omnidirecional 360° com graves profundos, certificação IPX7 contra respingos e 18h de autonomia.'
+            },
+            {
+                id: 'prod_10',
+                sku: 'NVH-HD-010',
+                name: 'Moletom Hoodie Fleece Essential',
+                category: 'Moda',
+                price: 259.90,
+                oldPrice: 319.90,
+                isNew: false,
+                featured: false,
+                rating: 4.9,
+                reviews: 178,
+                tags: ['moletom', 'hoodie', 'fleece', 'casaco', 'frio', 'conforto'],
+                image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80',
+                media: [
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80' },
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=900&q=80' }
+                ],
+                sizes: ['P', 'M', 'G', 'GG'],
+                colors: ['Cinza Mescla', 'Preto'],
+                description: 'Moletom felpado de toque aveludado por dentro, capuz duplo forrado e bolso canguru reforçado.'
+            },
+            {
+                id: 'prod_11',
+                sku: 'NVH-KB-011',
+                name: 'Teclado Mecânico Compacto NovaKey 75',
+                category: 'Tech',
+                price: 429.00,
+                oldPrice: null,
+                isNew: true,
+                featured: false,
+                rating: 4.8,
+                reviews: 61,
+                tags: ['teclado', 'mecanico', 'setup', 'escritorio', 'wireless', 'tech'],
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80',
+                media: [
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80' },
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&q=80' }
+                ],
+                sizes: ['75% Layout'],
+                colors: ['Branco / Cinza', 'Preto Stealth'],
+                description: 'Layout compacto 75% com conexão tri-mode (Bluetooth, 2.4GHz e USB-C), keycaps PBT e digitação silenciosa.'
+            },
+            {
+                id: 'prod_12',
+                sku: 'NVH-WL-012',
+                name: 'Carteira Slim Couro & Alumínio RFID',
+                category: 'Acessórios',
+                price: 159.90,
+                oldPrice: 199.90,
+                isNew: false,
+                featured: false,
+                rating: 4.7,
+                reviews: 143,
+                tags: ['carteira', 'couro', 'rfid', 'slim', 'cartoes', 'bolso'],
+                image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80',
+                media: [
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80' },
+                    { type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80' }
+                ],
+                sizes: ['Único'],
+                colors: ['Caramelo', 'Preto'],
+                description: 'Estrutura ultrafina com bloqueio RFID para cartões e compartimento interno em couro legítimo para CNH e notas.'
             }
         ];
 
         /**
          * ============================================================================
-         * 3. ESTADO GLOBAL DA APLICAÇÃO (GERENCIADO EM MEMÓRIA + LOCALSTORAGE)
+         * 3. ESTADO GLOBAL DA APLICAÇÃO
          * ============================================================================
          */
         let state = {
@@ -493,8 +586,13 @@
                 category: 'Todos',
                 search: '',
                 sortBy: 'featured',
+                minPrice: 0,
                 maxPrice: 1000,
-                filterNew: false
+                filterNew: false,
+                filterFeatured: false,
+                filterHasVideo: false,
+                filterPromo: false,
+                visibleCount: NOVAH_CONFIG.catalogPageSize
             },
             checkout: {
                 paymentMethod: 'pix',
@@ -525,18 +623,11 @@
 
         /**
          * ============================================================================
-         * 4. CAMADA DE INTEGRAÇÃO BACKEND & MERCADO PAGO (PRONTA PARA PRODUÇÃO)
+         * 4. INTEGRAÇÃO BACKEND & MERCADO PAGO
          * ============================================================================
          */
         async function fetchProductsFromDB() {
             try {
-                /* DESCOMENTE QUANDO CONECTAR SEU BANCO DE DADOS:
-                const response = await fetch(NOVAH_CONFIG.databaseApi.productsEndpoint);
-                if (!response.ok) throw new Error('Erro ao carregar produtos');
-                const data = await response.json();
-                state.products = data;
-                renderCurrentPage();
-                */
                 console.log('[DB Ready] Usando catálogo local. Endpoint configurado:', NOVAH_CONFIG.databaseApi.productsEndpoint);
             } catch (error) {
                 console.error('Erro na integração DB:', error);
@@ -545,25 +636,6 @@
 
         async function processTransparentPayment(orderPayload) {
             console.log('=== PAYLOAD PRONTO PARA API MERCADO PAGO ===', orderPayload);
-
-            /* =========================================================================
-               INTEGRAÇÃO REAL COM SEU BACKEND (NODE.JS / PHP / PYTHON):
-               1. No frontend, use o SDK do Mercado Pago (mp.fields.createCardToken) para
-                  gerar o `token` seguro do cartão de crédito.
-               2. Envie o `orderPayload` abaixo via POST para seu servidor.
-               3. No servidor, use o SDK oficial do Mercado Pago (`mercadopago.payment.create`)
-                  com seu ACCESS_TOKEN privado para gerar o QR Code PIX real, autorizar o
-                  cartão ou emitir o Boleto, e salve o pedido no seu Banco de Dados.
-               =========================================================================
-
-            const response = await fetch(NOVAH_CONFIG.mercadoPago.transparentPaymentEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(orderPayload)
-            });
-            return await response.json();
-            */
-
             return new Promise((resolve) => {
                 setTimeout(() => {
                     resolve({
@@ -583,7 +655,7 @@
 
         /**
          * ============================================================================
-         * 5. NAVEGAÇÃO SPA (SINGLE PAGE APPLICATION)
+         * 5. NAVEGAÇÃO SPA
          * ============================================================================
          */
         function navigateTo(page, options = {}) {
@@ -591,9 +663,15 @@
 
             if (options.category) state.filters.category = options.category;
             if (options.filterNew !== undefined) state.filters.filterNew = options.filterNew;
-            if (page === 'catalog' && !options.category && options.filterNew === undefined && !options.keepFilters) {
-                state.filters.category = 'Todos';
-                state.filters.filterNew = false;
+            if (options.filterHasVideo !== undefined) state.filters.filterHasVideo = options.filterHasVideo;
+            if (options.filterPromo !== undefined) state.filters.filterPromo = options.filterPromo;
+
+            if (page === 'catalog' && !options.keepFilters) {
+                if (!options.category) state.filters.category = 'Todos';
+                if (options.filterNew === undefined) state.filters.filterNew = false;
+                if (options.filterHasVideo === undefined) state.filters.filterHasVideo = false;
+                if (options.filterPromo === undefined) state.filters.filterPromo = false;
+                state.filters.visibleCount = NOVAH_CONFIG.catalogPageSize;
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -645,7 +723,7 @@
 
         /**
          * ============================================================================
-         * 6. CÁLCULOS E MANIPULAÇÃO DO CARRINHO
+         * 6. CARRINHO E CUPONS
          * ============================================================================
          */
         function getCartTotals() {
@@ -795,7 +873,7 @@
                         </div>
                         <h3 class="font-display font-bold text-zinc-900 text-lg">Sua sacola está vazia</h3>
                         <p class="text-sm text-zinc-500 mt-1 max-w-xs">Explore nossa coleção minimalista e adicione seus produtos favoritos.</p>
-                        <button onclick="toggleCartDrawer(false); navigateTo('catalog')" class="mt-6 px-6 py-3 bg-novah-black text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition-colors">
+                        <button type="button" onclick="toggleCartDrawer(false); navigateTo('catalog')" class="mt-6 px-6 py-3 bg-novah-black text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition-colors">
                             Explorar Catálogo
                         </button>
                     </div>
@@ -809,7 +887,7 @@
                             <div>
                                 <div class="flex justify-between items-start gap-2">
                                     <h4 class="text-sm font-semibold text-zinc-900 line-clamp-1">${item.name}</h4>
-                                    <button onclick="removeFromCart('${item.variantKey}')" class="text-zinc-400 hover:text-red-500 transition-colors p-1" title="Remover">
+                                    <button type="button" onclick="removeFromCart('${item.variantKey}')" class="text-zinc-400 hover:text-red-500 transition-colors p-1" title="Remover">
                                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     </button>
                                 </div>
@@ -817,9 +895,9 @@
                             </div>
                             <div class="flex items-center justify-between mt-3">
                                 <div class="flex items-center border border-zinc-200 rounded-lg bg-zinc-50">
-                                    <button onclick="updateItemQuantity('${item.variantKey}', -1)" class="px-2.5 py-1 text-zinc-600 hover:text-black font-bold">-</button>
+                                    <button type="button" onclick="updateItemQuantity('${item.variantKey}', -1)" class="px-2.5 py-1 text-zinc-600 hover:text-black font-bold">-</button>
                                     <span class="px-2 text-xs font-semibold">${item.quantity}</span>
-                                    <button onclick="updateItemQuantity('${item.variantKey}', 1)" class="px-2.5 py-1 text-zinc-600 hover:text-black font-bold">+</button>
+                                    <button type="button" onclick="updateItemQuantity('${item.variantKey}', 1)" class="px-2.5 py-1 text-zinc-600 hover:text-black font-bold">+</button>
                                 </div>
                                 <span class="text-sm font-bold text-zinc-900">${formatBRL(item.price * item.quantity)}</span>
                             </div>
@@ -848,11 +926,11 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-1 gap-2.5 pt-2">
-                        <button onclick="toggleCartDrawer(false); navigateTo('checkout')" class="w-full py-3.5 bg-novah-black hover:bg-zinc-800 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-black/10">
+                        <button type="button" onclick="toggleCartDrawer(false); navigateTo('checkout')" class="w-full py-3.5 bg-novah-black hover:bg-zinc-800 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-black/10">
                             <span>Finalizar Compra</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="toggleCartDrawer(false); navigateTo('cart')" class="w-full py-2.5 bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-700 text-xs font-semibold rounded-xl transition-colors">
+                        <button type="button" onclick="toggleCartDrawer(false); navigateTo('cart')" class="w-full py-2.5 bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-700 text-xs font-semibold rounded-xl transition-colors">
                             Ver Carrinho Completo & Cupom
                         </button>
                     </div>
@@ -863,17 +941,21 @@
 
         /**
          * ============================================================================
-         * 7. COMPONENTES DE UI (CARDS DE PRODUTO & MODAL COM GALERIA FOTO/VÍDEO)
+         * 7. CARDS E MODAL DE DETALHES (VÍDEO SEMPRE PRIMEIRO + FOTOS)
          * ============================================================================
          */
+        function productHasVideo(product) {
+            return Array.isArray(product.media) && product.media.some(m => m.type === 'video');
+        }
+
         function renderProductCard(product) {
-            const discountBadge = product.oldPrice 
-                ? `<span class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">-${Math.round((1 - product.price / product.oldPrice) * 100)}%</span>` 
+            const discountBadge = product.oldPrice
+                ? `<span class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">-${Math.round((1 - product.price / product.oldPrice) * 100)}%</span>`
                 : '';
-            const newBadge = product.isNew 
-                ? `<span class="bg-novah-black text-white text-[11px] font-bold px-2.5 py-1 rounded-full">NOVO</span>` 
+            const newBadge = product.isNew
+                ? `<span class="bg-novah-black text-white text-[11px] font-bold px-2.5 py-1 rounded-full">NOVO</span>`
                 : '';
-            const hasVideo = Array.isArray(product.media) && product.media.some(m => m.type === 'video');
+            const hasVideo = productHasVideo(product);
 
             return `
                 <div class="group bg-white rounded-2xl border border-zinc-100 overflow-hidden hover:shadow-xl hover:border-zinc-200 transition-all duration-300 flex flex-col justify-between">
@@ -882,21 +964,19 @@
                             <img src="${product.image}" alt="${product.name}" loading="lazy"
                                  onerror="this.src='https://placehold.co/600x750/18181b/ffffff?text=NOVAH+Store'"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            
-                            <!-- Badges -->
+
                             <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                                 ${newBadge}
                                 ${discountBadge}
                             </div>
 
                             ${hasVideo ? `
-                                <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-xs text-white text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-1">
+                                <span class="absolute top-3 right-3 bg-black/75 backdrop-blur-xs text-white text-[10px] font-semibold px-2 py-1 rounded-full flex items-center gap-1">
                                     <i data-lucide="play" class="w-2.5 h-2.5 fill-white"></i> Vídeo
                                 </span>
                             ` : ''}
 
-                            <!-- Botão Rápido Overlay -->
-                            <button onclick="event.stopPropagation(); openProductModal('${product.id}')" 
+                            <button type="button" onclick="event.stopPropagation(); openProductModal('${product.id}')"
                                     class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs text-novah-black text-xs font-semibold py-2.5 rounded-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 shadow-md flex items-center justify-center gap-1.5">
                                 <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Fotos & Vídeo
                             </button>
@@ -921,7 +1001,7 @@
                             <span class="font-display font-extrabold text-lg text-novah-black">${formatBRL(product.price)}</span>
                             <span class="block text-[11px] text-zinc-500">ou 12x de ${formatBRL(product.price / 12)}</span>
                         </div>
-                        <button onclick="addToCart('${product.id}')" class="p-3 bg-novah-black hover:bg-zinc-800 text-white rounded-xl transition-colors shadow-sm" title="Adicionar ao Carrinho">
+                        <button type="button" onclick="addToCart('${product.id}')" class="p-3 bg-novah-black hover:bg-zinc-800 text-white rounded-xl transition-colors shadow-sm" title="Adicionar ao Carrinho">
                             <i data-lucide="plus" class="w-5 h-5"></i>
                         </button>
                     </div>
@@ -929,14 +1009,19 @@
             `;
         }
 
-        // Estado e Controle da Galeria do Modal de Detalhes
         let modalSelection = { size: null, color: null, qty: 1, product: null, mediaIndex: 0, touchStartX: 0 };
 
         function getProductMediaList(product) {
-            if (Array.isArray(product.media) && product.media.length > 0) {
-                return product.media;
-            }
-            return [{ type: 'image', url: product.image }];
+            const rawMedia = (Array.isArray(product.media) && product.media.length > 0)
+                ? [...product.media]
+                : [{ type: 'image', url: product.image }];
+
+            // Vídeos sempre primeiro e fotos em seguida
+            return rawMedia.sort((a, b) => {
+                if (a.type === 'video' && b.type !== 'video') return -1;
+                if (a.type !== 'video' && b.type === 'video') return 1;
+                return 0;
+            });
         }
 
         function renderActiveModalMedia() {
@@ -1007,6 +1092,16 @@
             }
         }
 
+        function updateModalQty(delta) {
+            modalSelection.qty = Math.max(1, modalSelection.qty + delta);
+            const qtyLabel = document.getElementById('modalQtyValue');
+            const footerTotal = document.getElementById('modalFooterTotal');
+            if (qtyLabel) qtyLabel.textContent = modalSelection.qty;
+            if (footerTotal && modalSelection.product) {
+                footerTotal.textContent = formatBRL(modalSelection.product.price * modalSelection.qty);
+            }
+        }
+
         function openProductModal(productId) {
             const product = state.products.find(p => p.id === productId);
             if (!product) return;
@@ -1024,21 +1119,18 @@
 
             const modal = document.getElementById('productModal');
             const content = document.getElementById('productModalContent');
+            const footer = document.getElementById('productModalFooter');
 
-            // Trava scroll do fundo ao abrir no mobile
             document.body.classList.add('overflow-hidden');
-            modal.scrollTop = 0;
 
             content.innerHTML = `
-                <!-- COLUNA ESQUERDA: GALERIA INTERATIVA DE FOTOS E VÍDEOS -->
+                <!-- COLUNA ESQUERDA: GALERIA INTERATIVA -->
                 <div class="bg-zinc-100 flex flex-col justify-between p-3 sm:p-5 select-none">
                     <div class="relative aspect-[4/4] sm:aspect-[4/5] w-full rounded-2xl overflow-hidden bg-zinc-200 shadow-inner"
                          ontouchstart="handleModalTouchStart(event)" ontouchend="handleModalTouchEnd(event)">
-                        
                         <div id="modalMediaStage" class="w-full h-full"></div>
 
                         ${mediaList.length > 1 ? `
-                            <!-- Setas Anterior / Próximo -->
                             <button type="button" onclick="stepModalMedia(-1)" aria-label="Mídia anterior"
                                     class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 bg-white/90 hover:bg-black hover:text-white text-zinc-900 rounded-full flex items-center justify-center shadow-md transition-colors">
                                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -1047,15 +1139,12 @@
                                     class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 bg-white/90 hover:bg-black hover:text-white text-zinc-900 rounded-full flex items-center justify-center shadow-md transition-colors">
                                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
                             </button>
-
-                            <!-- Contador de Mídia -->
                             <span id="modalMediaCounter" class="absolute bottom-3 right-3 z-10 bg-black/75 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
                                 1 / ${mediaList.length}
                             </span>
                         ` : ''}
                     </div>
 
-                    <!-- Miniaturas Clicáveis (Fotos & Vídeos) -->
                     ${mediaList.length > 1 ? `
                         <div class="flex items-center gap-2.5 mt-3 overflow-x-auto no-scrollbar py-1 px-0.5">
                             ${mediaList.map((item, idx) => `
@@ -1077,16 +1166,18 @@
                     ` : ''}
                 </div>
 
-                <!-- COLUNA DIREITA: INFORMAÇÕES E COMPRA -->
+                <!-- COLUNA DIREITA: DETALHES -->
                 <div class="p-5 sm:p-8 flex flex-col justify-between space-y-6">
                     <div>
                         <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
                             <span>${product.category}</span>
                             <span>•</span>
-                            <span class="text-amber-500 flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> ${product.rating} (${product.reviews} avaliações)</span>
+                            <span>${product.sku}</span>
+                            <span>•</span>
+                            <span class="text-amber-500 flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> ${product.rating} (${product.reviews})</span>
                         </div>
                         <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900">${product.name}</h2>
-                        
+
                         <div class="mt-4 flex items-baseline gap-3">
                             <span class="font-display font-extrabold text-3xl text-novah-black">${formatBRL(product.price)}</span>
                             ${product.oldPrice ? `<span class="text-base text-zinc-400 line-through">${formatBRL(product.oldPrice)}</span>` : ''}
@@ -1097,7 +1188,6 @@
 
                         <p class="text-sm text-zinc-600 leading-relaxed mt-4">${product.description}</p>
 
-                        <!-- Seleção de Cor -->
                         <div class="mt-6">
                             <span class="text-xs font-bold uppercase tracking-wider text-zinc-700 block mb-2">Cor: <span id="selectedColorLabel" class="font-normal text-zinc-500">${modalSelection.color}</span></span>
                             <div class="flex flex-wrap gap-2">
@@ -1109,7 +1199,6 @@
                             </div>
                         </div>
 
-                        <!-- Seleção de Tamanho -->
                         <div class="mt-5">
                             <span class="text-xs font-bold uppercase tracking-wider text-zinc-700 block mb-2">Tamanho: <span id="selectedSizeLabel" class="font-normal text-zinc-500">${modalSelection.size}</span></span>
                             <div class="flex flex-wrap gap-2">
@@ -1121,7 +1210,6 @@
                             </div>
                         </div>
 
-                        <!-- Simulador Rápido de Frete -->
                         <div class="mt-6 pt-5 border-t border-zinc-100">
                             <label class="text-xs font-bold text-zinc-700 block mb-2">Calcular Frete e Prazo</label>
                             <div class="flex gap-2">
@@ -1131,19 +1219,34 @@
                             <p id="modalShippingResult" class="text-xs text-zinc-500 mt-2"></p>
                         </div>
                     </div>
+                </div>
+            `;
 
-                    <div class="flex gap-3 pt-2 pb-6 sm:pb-0">
-                        <button type="button" onclick="addToCart('${product.id}', modalSelection.size, modalSelection.color, 1); closeProductModal();" 
-                                class="flex-1 py-4 bg-novah-black hover:bg-zinc-800 text-white font-semibold rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg">
-                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                            Adicionar ao Carrinho
-                        </button>
+            footer.innerHTML = `
+                <div class="flex items-center justify-between gap-3 sm:gap-5 max-w-5xl mx-auto">
+                    <div class="hidden sm:block">
+                        <span class="block text-[11px] text-zinc-400 uppercase font-semibold">Total Selecionado</span>
+                        <span id="modalFooterTotal" class="font-display font-extrabold text-xl text-novah-black">${formatBRL(product.price)}</span>
                     </div>
+
+                    <div class="flex items-center border border-zinc-200 rounded-2xl bg-zinc-50 h-12 shrink-0">
+                        <button type="button" onclick="updateModalQty(-1)" class="px-3.5 h-full text-zinc-700 hover:text-black font-bold text-base">-</button>
+                        <span id="modalQtyValue" class="px-2.5 text-sm font-bold text-zinc-900">1</span>
+                        <button type="button" onclick="updateModalQty(1)" class="px-3.5 h-full text-zinc-700 hover:text-black font-bold text-base">+</button>
+                    </div>
+
+                    <button type="button" onclick="addToCart('${product.id}', modalSelection.size, modalSelection.color, modalSelection.qty); closeProductModal();"
+                            class="flex-1 h-12 sm:h-13 bg-novah-black hover:bg-zinc-800 active:scale-[0.99] text-white font-semibold text-sm sm:text-base rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg px-4">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 shrink-0"></i>
+                        <span>Adicionar ao Carrinho</span>
+                        <span class="sm:hidden font-bold text-xs opacity-90">• ${formatBRL(product.price)}</span>
+                    </button>
                 </div>
             `;
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            content.scrollTop = 0;
             renderActiveModalMedia();
         }
 
@@ -1170,9 +1273,7 @@
                 result.innerHTML = '<span class="text-red-500">Digite um CEP válido com 8 dígitos.</span>';
                 return;
             }
-            result.innerHTML = `
-                <span class="text-emerald-600 font-semibold">✓ Expresso NOVAH:</span> Entrega em 2 a 4 dias úteis (Grátis acima de R$ 299).
-            `;
+            result.innerHTML = `<span class="text-emerald-600 font-semibold">✓ Expresso NOVAH:</span> Entrega em 2 a 4 dias úteis (Grátis acima de R$ 299).`;
         }
 
         function closeProductModal() {
@@ -1185,9 +1286,271 @@
 
         /**
          * ============================================================================
-         * 8. RENDERIZAÇÃO DAS PÁGINAS (HOME, CATÁLOGO, CARRINHO, CHECKOUT, SUCESSO)
+         * 8. FILTRO DE PESQUISAR COMPLETO + PAGINAÇÃO "CARREGAR MAIS PRODUTOS"
          * ============================================================================
          */
+        function getFilteredProducts() {
+            const f = state.filters;
+            const term = (f.search || '').trim().toLowerCase();
+
+            let list = state.products.filter(p => {
+                const matchCategory = f.category === 'Todos' || p.category === f.category;
+
+                const searchableText = [
+                    p.name,
+                    p.description,
+                    p.category,
+                    p.sku || '',
+                    p.id || '',
+                    ...(p.tags || []),
+                    ...(p.colors || [])
+                ].join(' ').toLowerCase();
+
+                const matchSearch = !term || searchableText.includes(term);
+                const matchMinPrice = p.price >= (Number(f.minPrice) || 0);
+                const matchMaxPrice = p.price <= (Number(f.maxPrice) || 1000);
+                const matchNew = !f.filterNew || Boolean(p.isNew);
+                const matchFeatured = !f.filterFeatured || Boolean(p.featured);
+                const matchVideo = !f.filterHasVideo || productHasVideo(p);
+                const matchPromo = !f.filterPromo || Boolean(p.oldPrice && p.oldPrice > p.price);
+
+                return matchCategory && matchSearch && matchMinPrice && matchMaxPrice && matchNew && matchFeatured && matchVideo && matchPromo;
+            });
+
+            if (f.sortBy === 'price-asc') {
+                list.sort((a, b) => a.price - b.price);
+            } else if (f.sortBy === 'price-desc') {
+                list.sort((a, b) => b.price - a.price);
+            } else if (f.sortBy === 'bestsellers') {
+                list.sort((a, b) => (b.reviews || 0) - (a.reviews || 0));
+            } else if (f.sortBy === 'newest') {
+                list.sort((a, b) => (b.isNew === a.isNew) ? 0 : b.isNew ? 1 : -1);
+            }
+
+            return list;
+        }
+
+        function getActiveFilterChips() {
+            const f = state.filters;
+            const chips = [];
+            if (f.search.trim()) chips.push({ key: 'search', label: `Busca: "${f.search.trim()}"` });
+            if (f.category !== 'Todos') chips.push({ key: 'category', label: `Categoria: ${f.category}` });
+            if (Number(f.minPrice) > 0) chips.push({ key: 'minPrice', label: `Mín: ${formatBRL(Number(f.minPrice))}` });
+            if (Number(f.maxPrice) < 1000) chips.push({ key: 'maxPrice', label: `Até: ${formatBRL(Number(f.maxPrice))}` });
+            if (f.filterNew) chips.push({ key: 'filterNew', label: 'Lançamentos' });
+            if (f.filterFeatured) chips.push({ key: 'filterFeatured', label: 'Destaques' });
+            if (f.filterHasVideo) chips.push({ key: 'filterHasVideo', label: 'Com Vídeo' });
+            if (f.filterPromo) chips.push({ key: 'filterPromo', label: 'Em Promoção' });
+            return chips;
+        }
+
+        function renderCompleteSearchAndFilterPanel(totalMatching) {
+            const f = state.filters;
+            const categories = ['Todos', 'Moda', 'Tech', 'Acessórios'];
+            const quickTerms = ['Jaqueta', 'Fone ANC', 'Relógio', 'Tênis', 'Mochila', 'Smartwatch', 'Camiseta', 'Teclado'];
+            const chips = getActiveFilterChips();
+
+            return `
+                <div class="bg-white rounded-3xl border border-zinc-200/90 p-5 sm:p-6 shadow-2xs space-y-5 mb-8">
+                    <!-- Linha 1: Campo de Busca Completo + Ordenação -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
+                        <div class="lg:col-span-8 relative">
+                            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="catalogFullSearchInput" value="${f.search.replace(/"/g, '&quot;')}"
+                                   oninput="updateCatalogFilter('search', this.value)"
+                                   placeholder="Pesquisar por nome, descrição, cor, tag ou código (ex: ANC, jaqueta, NVH-003)..."
+                                   class="w-full bg-zinc-50 hover:bg-zinc-100/70 focus:bg-white border border-zinc-200 focus:border-novah-black rounded-2xl pl-11 pr-10 py-3 text-sm text-zinc-900 placeholder-zinc-400 transition-all focus:outline-none">
+                            ${f.search ? `
+                                <button type="button" onclick="updateCatalogFilter('search', '')" title="Limpar busca"
+                                        class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-black rounded-full">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <div class="lg:col-span-4 flex items-center gap-2.5">
+                            <label for="catalogSortSelect" class="text-xs font-semibold text-zinc-500 whitespace-nowrap">Ordenar:</label>
+                            <select id="catalogSortSelect" onchange="updateCatalogFilter('sortBy', this.value)"
+                                    class="w-full bg-zinc-50 border border-zinc-200 rounded-2xl px-4 py-3 text-sm font-semibold text-zinc-800 focus:outline-none focus:border-black">
+                                <option value="featured" ${f.sortBy === 'featured' ? 'selected' : ''}>Relevância / Destaques</option>
+                                <option value="bestsellers" ${f.sortBy === 'bestsellers' ? 'selected' : ''}>Mais Vendidos</option>
+                                <option value="newest" ${f.sortBy === 'newest' ? 'selected' : ''}>Lançamentos</option>
+                                <option value="price-asc" ${f.sortBy === 'price-asc' ? 'selected' : ''}>Menor Preço</option>
+                                <option value="price-desc" ${f.sortBy === 'price-desc' ? 'selected' : ''}>Maior Preço</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Linha 2: Categorias + Selos Especiais -->
+                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-1">
+                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1 shrink-0">Categoria:</span>
+                            ${categories.map(cat => `
+                                <button type="button" onclick="updateCatalogFilter('category', '${cat}')"
+                                        class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${f.category === cat ? 'bg-novah-black text-white shadow-xs' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'}">
+                                    ${cat}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="updateCatalogFilter('filterNew', ${!f.filterNew})"
+                                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${f.filterNew ? 'bg-novah-black text-white border-novah-black' : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'}">
+                                ✨ Lançamentos
+                            </button>
+                            <button type="button" onclick="updateCatalogFilter('filterHasVideo', ${!f.filterHasVideo})"
+                                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${f.filterHasVideo ? 'bg-novah-black text-white border-novah-black' : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'}">
+                                ▶ Com Vídeo
+                            </button>
+                            <button type="button" onclick="updateCatalogFilter('filterPromo', ${!f.filterPromo})"
+                                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${f.filterPromo ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'}">
+                                🏷 Em Promoção
+                            </button>
+                            <button type="button" onclick="updateCatalogFilter('filterFeatured', ${!f.filterFeatured})"
+                                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${f.filterFeatured ? 'bg-novah-black text-white border-novah-black' : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'}">
+                                ★ Destaques
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Linha 3: Faixa de Preço (Mín e Máx) + Termos Rápidos -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-4 border-t border-zinc-100 items-center">
+                        <div class="md:col-span-5 flex flex-wrap sm:flex-nowrap items-center gap-2.5 bg-zinc-50 px-3.5 py-2.5 rounded-2xl border border-zinc-200/70">
+                            <span class="text-xs font-semibold text-zinc-500 whitespace-nowrap">Preço:</span>
+                            <div class="flex items-center gap-1.5 text-xs">
+                                <span class="text-zinc-400">R$</span>
+                                <input type="number" min="0" max="1000" step="10" value="${f.minPrice}"
+                                       onchange="updateCatalogFilter('minPrice', Math.max(0, Number(this.value) || 0))"
+                                       class="w-20 bg-white border border-zinc-200 rounded-lg px-2 py-1 text-xs font-semibold text-zinc-900 focus:outline-none focus:border-black">
+                            </div>
+                            <span class="text-zinc-400 text-xs">até</span>
+                            <input type="range" min="100" max="1000" step="20" value="${f.maxPrice}"
+                                   oninput="updateCatalogFilter('maxPrice', Number(this.value))"
+                                   class="flex-1 accent-black cursor-pointer">
+                            <span class="text-xs font-bold text-zinc-900 whitespace-nowrap">${formatBRL(Number(f.maxPrice))}</span>
+                        </div>
+
+                        <div class="md:col-span-7 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1 shrink-0">Populares:</span>
+                            ${quickTerms.map(term => `
+                                <button type="button" onclick="updateCatalogFilter('search', '${term}')"
+                                        class="px-3 py-1 rounded-xl text-xs font-medium bg-zinc-100 hover:bg-zinc-200 text-zinc-700 whitespace-nowrap transition-colors">
+                                    ${term}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Linha 4: Contagem de Resultados, Chips de Filtros Ativos e Limpar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-zinc-100 text-xs">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-semibold text-zinc-700">
+                                ${totalMatching} ${totalMatching === 1 ? 'produto encontrado' : 'produtos encontrados'}
+                            </span>
+                            ${chips.map(chip => `
+                                <button type="button" onclick="clearSingleFilter('${chip.key}')"
+                                        class="inline-flex items-center gap-1 bg-zinc-900 text-white px-2.5 py-1 rounded-full text-[11px] font-semibold hover:bg-zinc-700 transition-colors">
+                                    <span>${chip.label}</span>
+                                    <i data-lucide="x" class="w-3 h-3"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${chips.length > 0 || f.sortBy !== 'featured' ? `
+                            <button type="button" onclick="resetCatalogFilters()"
+                                    class="inline-flex items-center gap-1.5 font-semibold text-zinc-600 hover:text-black underline underline-offset-4">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Limpar filtros
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadMoreProducts() {
+            state.filters.visibleCount += NOVAH_CONFIG.catalogPageSize;
+            renderCurrentPage();
+        }
+
+        function showAllProducts() {
+            const total = getFilteredProducts().length;
+            state.filters.visibleCount = Math.max(NOVAH_CONFIG.catalogPageSize, total);
+            renderCurrentPage();
+        }
+
+        function clearSingleFilter(key) {
+            if (key === 'search') {
+                state.filters.search = '';
+                const d = document.getElementById('desktopSearchInput');
+                const m = document.getElementById('mobileSearchInput');
+                if (d) d.value = '';
+                if (m) m.value = '';
+            } else if (key === 'category') {
+                state.filters.category = 'Todos';
+            } else if (key === 'minPrice') {
+                state.filters.minPrice = 0;
+            } else if (key === 'maxPrice') {
+                state.filters.maxPrice = 1000;
+            } else {
+                state.filters[key] = false;
+            }
+            state.filters.visibleCount = NOVAH_CONFIG.catalogPageSize;
+            renderCurrentPage();
+        }
+
+        function updateCatalogFilter(key, value) {
+            if (key === 'category') state.filters.filterNew = false;
+            state.filters[key] = value;
+            state.filters.visibleCount = NOVAH_CONFIG.catalogPageSize;
+
+            if (key === 'search') {
+                const d = document.getElementById('desktopSearchInput');
+                const m = document.getElementById('mobileSearchInput');
+                if (d && d.value !== value) d.value = value;
+                if (m && m.value !== value) m.value = value;
+            }
+
+            renderCurrentPage();
+
+            if (key === 'search') {
+                const input = document.getElementById('catalogFullSearchInput');
+                if (input) {
+                    input.focus();
+                    const len = input.value.length;
+                    input.setSelectionRange(len, len);
+                }
+            }
+        }
+
+        function resetCatalogFilters() {
+            state.filters = {
+                category: 'Todos',
+                search: '',
+                sortBy: 'featured',
+                minPrice: 0,
+                maxPrice: 1000,
+                filterNew: false,
+                filterFeatured: false,
+                filterHasVideo: false,
+                filterPromo: false,
+                visibleCount: NOVAH_CONFIG.catalogPageSize
+            };
+            const d = document.getElementById('desktopSearchInput');
+            const m = document.getElementById('mobileSearchInput');
+            if (d) d.value = '';
+            if (m) m.value = '';
+            renderCurrentPage();
+        }
+
+        function handleSearch(query) {
+            state.filters.search = query;
+            state.filters.visibleCount = NOVAH_CONFIG.catalogPageSize;
+            if (state.currentPage !== 'catalog') {
+                navigateTo('catalog', { keepFilters: true });
+            } else {
+                renderCurrentPage();
+            }
+        }
 
         // --- PÁGINA 1: HOME ---
         function renderHomePage() {
@@ -1211,11 +1574,11 @@
                                     Descubra peças minimalistas de vestuário, acessórios e tecnologia projetadas para elevar a sua rotina com sofisticação.
                                 </p>
                                 <div class="flex flex-wrap gap-4 pt-2">
-                                    <button onclick="navigateTo('catalog')" class="px-8 py-4 bg-white text-novah-black font-bold text-sm rounded-2xl hover:bg-zinc-200 transition-all flex items-center gap-2 shadow-xl">
+                                    <button type="button" onclick="navigateTo('catalog')" class="px-8 py-4 bg-white text-novah-black font-bold text-sm rounded-2xl hover:bg-zinc-200 transition-all flex items-center gap-2 shadow-xl">
                                         Explorar Coleção
                                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                                     </button>
-                                    <button onclick="navigateTo('catalog', { filterNew: true })" class="px-8 py-4 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-2xl transition-all">
+                                    <button type="button" onclick="navigateTo('catalog', { filterNew: true })" class="px-8 py-4 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-2xl transition-all">
                                         Ver Lançamentos
                                     </button>
                                 </div>
@@ -1223,7 +1586,7 @@
 
                             <div class="lg:col-span-6 relative">
                                 <div class="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] shadow-2xl border border-white/10">
-                                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" 
+                                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
                                          alt="NOVAH Store Collection" class="w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                                     <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
@@ -1343,7 +1706,7 @@
                                 <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Curadoria NOVAH</span>
                                 <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900 mt-1">Destaques da Semana</h2>
                             </div>
-                            <button onclick="navigateTo('catalog')" class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:text-zinc-600 transition-colors">
+                            <button type="button" onclick="navigateTo('catalog')" class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:text-zinc-600 transition-colors">
                                 Ver todos os produtos <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -1356,33 +1719,19 @@
             `;
         }
 
-        // --- PÁGINA 2: CATÁLOGO DE PRODUTOS ---
+        // --- PÁGINA 2: CATÁLOGO COM FILTRO COMPLETO + CARREGAR MAIS PRODUTOS ---
         function renderCatalogPage() {
-            const categories = ['Todos', 'Moda', 'Tech', 'Acessórios'];
-            
-            let filtered = state.products.filter(p => {
-                const matchCategory = state.filters.category === 'Todos' || p.category === state.filters.category;
-                const matchSearch = p.name.toLowerCase().includes(state.filters.search.toLowerCase()) || 
-                                    p.category.toLowerCase().includes(state.filters.search.toLowerCase());
-                const matchPrice = p.price <= state.filters.maxPrice;
-                const matchNew = !state.filters.filterNew || p.isNew;
-                return matchCategory && matchSearch && matchPrice && matchNew;
-            });
-
-            if (state.filters.sortBy === 'price-asc') {
-                filtered.sort((a, b) => a.price - b.price);
-            } else if (state.filters.sortBy === 'price-desc') {
-                filtered.sort((a, b) => b.price - a.price);
-            } else if (state.filters.sortBy === 'newest') {
-                filtered.sort((a, b) => (b.isNew === a.isNew) ? 0 : b.isNew ? 1 : -1);
-            }
+            const allFiltered = getFilteredProducts();
+            const visibleCount = state.filters.visibleCount || NOVAH_CONFIG.catalogPageSize;
+            const visibleProducts = allFiltered.slice(0, visibleCount);
+            const remainingCount = Math.max(0, allFiltered.length - visibleProducts.length);
 
             return `
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-zinc-200">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-200 mb-6">
                         <div>
                             <nav class="text-xs text-zinc-400 mb-2 flex items-center gap-1.5">
-                                <button onclick="navigateTo('home')" class="hover:text-black">Início</button>
+                                <button type="button" onclick="navigateTo('home')" class="hover:text-black">Início</button>
                                 <span>/</span>
                                 <span class="text-zinc-800 font-medium">Catálogo</span>
                             </nav>
@@ -1391,78 +1740,56 @@
                             </h1>
                         </div>
 
-                        <div class="flex items-center gap-3">
-                            <span class="text-xs text-zinc-500">${filtered.length} produtos</span>
-                            <select onchange="updateCatalogFilter('sortBy', this.value)" class="bg-white border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-800 focus:outline-none focus:border-black">
-                                <option value="featured" ${state.filters.sortBy === 'featured' ? 'selected' : ''}>Destaques</option>
-                                <option value="newest" ${state.filters.sortBy === 'newest' ? 'selected' : ''}>Mais Recentes</option>
-                                <option value="price-asc" ${state.filters.sortBy === 'price-asc' ? 'selected' : ''}>Menor Preço</option>
-                                <option value="price-desc" ${state.filters.sortBy === 'price-desc' ? 'selected' : ''}>Maior Preço</option>
-                            </select>
+                        <div class="text-xs sm:text-sm font-medium text-zinc-500">
+                            Exibindo <strong class="text-zinc-900">${visibleProducts.length}</strong> de <strong class="text-zinc-900">${allFiltered.length}</strong> produtos
                         </div>
                     </div>
 
-                    <!-- Barra de Filtros -->
-                    <div class="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                            ${categories.map(cat => `
-                                <button onclick="updateCatalogFilter('category', '${cat}')" 
-                                        class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${state.filters.category === cat && !state.filters.filterNew ? 'bg-novah-black text-white shadow-sm' : 'bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400'}">
-                                    ${cat}
-                                </button>
-                            `).join('')}
-                            <button onclick="updateCatalogFilter('filterNew', ${!state.filters.filterNew})" 
-                                    class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${state.filters.filterNew ? 'bg-novah-black text-white' : 'bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400'}">
-                                ✨ Apenas Lançamentos
-                            </button>
-                        </div>
+                    <!-- FILTRO DE PESQUISAR COMPLETO -->
+                    ${renderCompleteSearchAndFilterPanel(allFiltered.length)}
 
-                        <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border border-zinc-200">
-                            <span class="text-xs font-medium text-zinc-500 whitespace-nowrap">Até: <strong class="text-zinc-900">${formatBRL(state.filters.maxPrice)}</strong></span>
-                            <input type="range" min="150" max="1000" step="50" value="${state.filters.maxPrice}" 
-                                   oninput="updateCatalogFilter('maxPrice', Number(this.value))" 
-                                   class="w-32 sm:w-44 accent-black cursor-pointer">
-                        </div>
-                    </div>
-
-                    ${filtered.length > 0 ? `
+                    ${visibleProducts.length > 0 ? `
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-2">
-                            ${filtered.map(renderProductCard).join('')}
+                            ${visibleProducts.map(renderProductCard).join('')}
+                        </div>
+
+                        <!-- BARRA INFERIOR: CARREGAR MAIS PRODUTOS -->
+                        <div class="mt-12 pt-8 border-t border-zinc-200/80 flex flex-col items-center justify-center gap-4 text-center">
+                            <p class="text-xs sm:text-sm text-zinc-500">
+                                Você está vendo <strong class="text-zinc-900">${visibleProducts.length}</strong> de <strong class="text-zinc-900">${allFiltered.length}</strong> produtos disponíveis.
+                            </p>
+
+                            ${remainingCount > 0 ? `
+                                <div class="flex flex-wrap items-center justify-center gap-3">
+                                    <button type="button" onclick="loadMoreProducts()"
+                                            class="px-8 py-3.5 bg-novah-black hover:bg-zinc-800 active:scale-[0.99] text-white font-semibold text-sm rounded-2xl inline-flex items-center gap-2.5 transition-all shadow-lg shadow-black/10">
+                                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                        <span>Carregar mais produtos (${remainingCount} ${remainingCount === 1 ? 'restante' : 'restantes'})</span>
+                                    </button>
+                                    <button type="button" onclick="showAllProducts()"
+                                            class="px-5 py-3.5 bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 font-semibold text-xs sm:text-sm rounded-2xl transition-colors">
+                                        Mostrar todos (${allFiltered.length})
+                                    </button>
+                                </div>
+                            ` : allFiltered.length > NOVAH_CONFIG.catalogPageSize ? `
+                                <button type="button" onclick="state.filters.visibleCount = NOVAH_CONFIG.catalogPageSize; renderCurrentPage();"
+                                        class="px-6 py-2.5 bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="chevron-up" class="w-4 h-4"></i> Recolher lista
+                                </button>
+                            ` : ''}
                         </div>
                     ` : `
                         <div class="bg-white rounded-3xl border border-zinc-200 p-12 text-center my-8">
                             <i data-lucide="search-x" class="w-12 h-12 text-zinc-300 mx-auto mb-3"></i>
                             <h3 class="font-display font-bold text-lg text-zinc-900">Nenhum produto encontrado</h3>
-                            <p class="text-sm text-zinc-500 mt-1">Tente ajustar os filtros ou buscar por outro termo.</p>
-                            <button onclick="resetCatalogFilters()" class="mt-5 px-6 py-2.5 bg-novah-black text-white text-xs font-semibold rounded-xl">
-                                Limpar Filtros
+                            <p class="text-sm text-zinc-500 mt-1">Tente ajustar os termos da pesquisa ou limpar os filtros selecionados.</p>
+                            <button type="button" onclick="resetCatalogFilters()" class="mt-5 px-6 py-2.5 bg-novah-black text-white text-xs font-semibold rounded-xl">
+                                Limpar Todos os Filtros
                             </button>
                         </div>
                     `}
                 </div>
             `;
-        }
-
-        function updateCatalogFilter(key, value) {
-            if (key === 'category') state.filters.filterNew = false;
-            state.filters[key] = value;
-            renderCurrentPage();
-        }
-
-        function resetCatalogFilters() {
-            state.filters = { category: 'Todos', search: '', sortBy: 'featured', maxPrice: 1000, filterNew: false };
-            document.getElementById('desktopSearchInput').value = '';
-            document.getElementById('mobileSearchInput').value = '';
-            renderCurrentPage();
-        }
-
-        function handleSearch(query) {
-            state.filters.search = query;
-            if (state.currentPage !== 'catalog') {
-                navigateTo('catalog', { keepFilters: true });
-            } else {
-                renderCurrentPage();
-            }
         }
 
         // --- PÁGINA 3: CARRINHO COMPLETO ---
@@ -1477,7 +1804,7 @@
                         </div>
                         <h1 class="font-display font-extrabold text-2xl text-zinc-900">Sua sacola está vazia</h1>
                         <p class="text-zinc-500 mt-2">Você ainda não adicionou nenhum item ao seu carrinho.</p>
-                        <button onclick="navigateTo('catalog')" class="mt-6 px-8 py-3.5 bg-novah-black text-white font-semibold rounded-2xl hover:bg-zinc-800 transition-colors">
+                        <button type="button" onclick="navigateTo('catalog')" class="mt-6 px-8 py-3.5 bg-novah-black text-white font-semibold rounded-2xl hover:bg-zinc-800 transition-colors">
                             Ir para o Catálogo
                         </button>
                     </div>
@@ -1488,7 +1815,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
                     <div class="flex items-center justify-between mb-8">
                         <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900">Carrinho de Compras (${totalItems})</h1>
-                        <button onclick="clearCart()" class="text-xs font-semibold text-red-500 hover:underline flex items-center gap-1">
+                        <button type="button" onclick="clearCart()" class="text-xs font-semibold text-red-500 hover:underline flex items-center gap-1">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Limpar Carrinho
                         </button>
                     </div>
@@ -1508,13 +1835,13 @@
 
                                     <div class="flex items-center justify-between w-full sm:w-auto gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-100">
                                         <div class="flex items-center border border-zinc-200 rounded-xl bg-zinc-50">
-                                            <button onclick="updateItemQuantity('${item.variantKey}', -1)" class="px-3 py-1.5 text-zinc-700 hover:text-black font-bold">-</button>
+                                            <button type="button" onclick="updateItemQuantity('${item.variantKey}', -1)" class="px-3 py-1.5 text-zinc-700 hover:text-black font-bold">-</button>
                                             <span class="px-3 text-sm font-bold">${item.quantity}</span>
-                                            <button onclick="updateItemQuantity('${item.variantKey}', 1)" class="px-3 py-1.5 text-zinc-700 hover:text-black font-bold">+</button>
+                                            <button type="button" onclick="updateItemQuantity('${item.variantKey}', 1)" class="px-3 py-1.5 text-zinc-700 hover:text-black font-bold">+</button>
                                         </div>
                                         <div class="text-right">
                                             <span class="block font-display font-extrabold text-base text-zinc-900">${formatBRL(item.price * item.quantity)}</span>
-                                            <button onclick="removeFromCart('${item.variantKey}')" class="text-xs text-zinc-400 hover:text-red-500 mt-1">Remover</button>
+                                            <button type="button" onclick="removeFromCart('${item.variantKey}')" class="text-xs text-zinc-400 hover:text-red-500 mt-1">Remover</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1522,7 +1849,7 @@
                         </div>
 
                         <div class="lg:col-span-4">
-                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-6 sticky top-24">
+                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-6 sticky top-28">
                                 <h2 class="font-display font-bold text-lg text-zinc-900">Resumo do Pedido</h2>
 
                                 <div>
@@ -1530,12 +1857,12 @@
                                     ${state.coupon ? `
                                         <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2.5 rounded-xl text-xs font-semibold">
                                             <span>Cupom aplicado: ${state.coupon}</span>
-                                            <button onclick="removeCoupon()" class="text-emerald-900 hover:underline">Remover</button>
+                                            <button type="button" onclick="removeCoupon()" class="text-emerald-900 hover:underline">Remover</button>
                                         </div>
                                     ` : `
                                         <div class="flex gap-2">
                                             <input type="text" id="cartPageCouponInput" placeholder="Ex: NOVAH10 ou BEMVINDO15" class="flex-1 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:border-black">
-                                            <button onclick="applyCoupon('cartPageCouponInput')" class="px-4 py-2.5 bg-zinc-900 text-white text-xs font-semibold rounded-xl hover:bg-zinc-700">Aplicar</button>
+                                            <button type="button" onclick="applyCoupon('cartPageCouponInput')" class="px-4 py-2.5 bg-zinc-900 text-white text-xs font-semibold rounded-xl hover:bg-zinc-700">Aplicar</button>
                                         </div>
                                     `}
                                 </div>
@@ -1561,7 +1888,7 @@
                                     <p class="text-xs text-zinc-400 text-right">ou em até 12x de ${formatBRL(total / 12)}</p>
                                 </div>
 
-                                <button onclick="navigateTo('checkout')" class="w-full py-4 bg-novah-black hover:bg-zinc-800 text-white font-bold rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg">
+                                <button type="button" onclick="navigateTo('checkout')" class="w-full py-4 bg-novah-black hover:bg-zinc-800 text-white font-bold rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg">
                                     <span>Ir para o Pagamento</span>
                                     <i data-lucide="lock" class="w-4 h-4"></i>
                                 </button>
@@ -1577,7 +1904,7 @@
             `;
         }
 
-        // --- PÁGINA 4: CHECKOUT TRANSPARENTE MERCADO PAGO ---
+        // --- PÁGINA 4: CHECKOUT MERCADO PAGO ---
         function renderCheckoutPage() {
             const { subtotal, discountAmount, shipping, total } = getCartTotals();
             const pixTotal = total * 0.95;
@@ -1587,7 +1914,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200 mb-8">
                         <div>
-                            <button onclick="navigateTo('cart')" class="text-xs font-semibold text-zinc-500 hover:text-black flex items-center gap-1 mb-2">
+                            <button type="button" onclick="navigateTo('cart')" class="text-xs font-semibold text-zinc-500 hover:text-black flex items-center gap-1 mb-2">
                                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar ao Carrinho
                             </button>
                             <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900">Finalizar Pedido</h1>
@@ -1600,7 +1927,6 @@
 
                     <form id="checkoutForm" onsubmit="submitCheckoutOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         <div class="lg:col-span-7 space-y-6">
-                            <!-- Bloco 1: Identificação -->
                             <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-4">
                                 <div class="flex items-center gap-2.5 mb-2">
                                     <span class="w-7 h-7 rounded-full bg-novah-black text-white text-xs font-bold flex items-center justify-center">1</span>
@@ -1629,7 +1955,6 @@
                                 </div>
                             </div>
 
-                            <!-- Bloco 2: Endereço de Entrega -->
                             <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-4">
                                 <div class="flex items-center gap-2.5 mb-2">
                                     <span class="w-7 h-7 rounded-full bg-novah-black text-white text-xs font-bold flex items-center justify-center">2</span>
@@ -1670,7 +1995,6 @@
                                 </div>
                             </div>
 
-                            <!-- Bloco 3: Pagamento Mercado Pago -->
                             <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-5">
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center gap-2.5">
@@ -1681,7 +2005,7 @@
                                 </div>
 
                                 <div class="grid grid-cols-3 gap-2.5">
-                                    <button type="button" onclick="selectPaymentMethod('pix')" 
+                                    <button type="button" onclick="selectPaymentMethod('pix')"
                                             class="p-3.5 rounded-2xl border text-left transition-all ${method === 'pix' ? 'border-[#009EE3] bg-sky-50/70 ring-1 ring-[#009EE3]' : 'border-zinc-200 hover:border-zinc-300'}">
                                         <div class="flex items-center justify-between mb-1">
                                             <i data-lucide="qr-code" class="w-5 h-5 ${method === 'pix' ? 'text-[#009EE3]' : 'text-zinc-500'}"></i>
@@ -1691,7 +2015,7 @@
                                         <span class="block text-[11px] text-zinc-500">Aprovação na hora</span>
                                     </button>
 
-                                    <button type="button" onclick="selectPaymentMethod('credit_card')" 
+                                    <button type="button" onclick="selectPaymentMethod('credit_card')"
                                             class="p-3.5 rounded-2xl border text-left transition-all ${method === 'credit_card' ? 'border-[#009EE3] bg-sky-50/70 ring-1 ring-[#009EE3]' : 'border-zinc-200 hover:border-zinc-300'}">
                                         <div class="flex items-center justify-between mb-1">
                                             <i data-lucide="credit-card" class="w-5 h-5 ${method === 'credit_card' ? 'text-[#009EE3]' : 'text-zinc-500'}"></i>
@@ -1700,7 +2024,7 @@
                                         <span class="block text-[11px] text-zinc-500">Até 12x s/ juros</span>
                                     </button>
 
-                                    <button type="button" onclick="selectPaymentMethod('boleto')" 
+                                    <button type="button" onclick="selectPaymentMethod('boleto')"
                                             class="p-3.5 rounded-2xl border text-left transition-all ${method === 'boleto' ? 'border-[#009EE3] bg-sky-50/70 ring-1 ring-[#009EE3]' : 'border-zinc-200 hover:border-zinc-300'}">
                                         <div class="flex items-center justify-between mb-1">
                                             <i data-lucide="barcode" class="w-5 h-5 ${method === 'boleto' ? 'text-[#009EE3]' : 'text-zinc-500'}"></i>
@@ -1811,9 +2135,8 @@
                             </div>
                         </div>
 
-                        <!-- COLUNA DIREITA: RESUMO FIXO -->
                         <div class="lg:col-span-5">
-                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-5 sticky top-24">
+                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-5 sticky top-28">
                                 <h3 class="font-display font-bold text-lg text-zinc-900">Resumo da Compra</h3>
 
                                 <div class="max-h-64 overflow-y-auto space-y-3 pr-1">
@@ -1910,7 +2233,7 @@
                 const digits = value.replace(/\D/g, '').substring(0, 16);
                 const formatted = digits.replace(/(.{4})/g, '$1 ').trim();
                 document.getElementById('previewCardNumber').textContent = formatted || '•••• •••• •••• ••••';
-                
+
                 const badge = document.getElementById('cardBrandBadge');
                 if (digits.startsWith('4')) badge.textContent = 'VISA';
                 else if (digits.startsWith('5')) badge.textContent = 'MASTERCARD';
@@ -2003,7 +2326,7 @@
                                 <p class="text-xs text-zinc-600">Copie o código PIX abaixo e cole no aplicativo do seu banco para aprovar seu pedido instantaneamente:</p>
                                 <div class="flex gap-2">
                                     <input type="text" id="pixCopyCodeInput" readonly value="${pixCode}" class="flex-1 bg-white border border-zinc-200 rounded-xl px-3 py-2.5 text-xs font-mono text-zinc-600">
-                                    <button onclick="copyPixCode()" class="px-4 py-2.5 bg-[#009EE3] hover:bg-[#007EB5] text-white text-xs font-bold rounded-xl shrink-0 flex items-center gap-1.5">
+                                    <button type="button" onclick="copyPixCode()" class="px-4 py-2.5 bg-[#009EE3] hover:bg-[#007EB5] text-white text-xs font-bold rounded-xl shrink-0 flex items-center gap-1.5">
                                         <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar PIX
                                     </button>
                                 </div>
@@ -2026,7 +2349,7 @@
                         </div>
 
                         <div class="pt-4">
-                            <button onclick="navigateTo('home')" class="px-8 py-4 bg-novah-black hover:bg-zinc-800 text-white font-bold text-sm rounded-2xl transition-colors">
+                            <button type="button" onclick="navigateTo('home')" class="px-8 py-4 bg-novah-black hover:bg-zinc-800 text-white font-bold text-sm rounded-2xl transition-colors">
                                 Continuar Navegando na Loja
                             </button>
                         </div>
@@ -2086,7 +2409,7 @@
 
         /**
          * ============================================================================
-         * 9. CONTROLES DE DRAWERS, MENU MOBILE E NOTIFICAÇÕES TOAST
+         * 9. DRAWERS, MENU MOBILE E TOAST
          * ============================================================================
          */
         function toggleCartDrawer(open) {
@@ -2150,7 +2473,6 @@
             }, 3000);
         }
 
-        // Inicialização da Loja
         window.addEventListener('DOMContentLoaded', () => {
             fetchProductsFromDB();
             updateCartUI();
