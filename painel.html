@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVAH Store | Painel Administrativo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        novah: {
+                            black: '#0A0A0B',
+                            dark: '#141416',
+                            gray: '#F4F4F5',
+                            border: '#E4E4E7',
+                            accent: '#18181B',
+                            mp: '#009EE3',
+                            mpDark: '#007EB5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-[#F6F6F8] text-novah-black font-sans antialiased selection:bg-novah-black selection:text-white">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+
+        <!-- ===================================================================== -->
+        <!-- SIDEBAR DESKTOP FIXA                                                  -->
+        <!-- ===================================================================== -->
+        <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-novah-black text-white border-r border-zinc-800 z-30">
+            <div class="h-20 px-6 flex items-center justify-between border-b border-zinc-800/90">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 bg-white text-novah-black rounded-xl flex items-center justify-center font-display font-extrabold text-lg group-hover:scale-105 transition-transform">
+                        N
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg tracking-tight block leading-none">
+                            NOVAH<span class="font-light text-zinc-400">Store</span>
+                        </span>
+                        <span class="text-[11px] text-zinc-400 font-medium">Painel Admin</span>
+                    </div>
+                </a>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/20 px-2 py-0.5 rounded-full">
+                    MP Ready
+                </span>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-4 py-6 space-y-1.5">
+                <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Gerenciamento</p>
+
+                <button type="button" onclick="setAdminSection('overview')" data-nav="overview"
+                        class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                    <span>Visão Geral</span>
+                </button>
+
+                <button type="button" onclick="setAdminSection('products')" data-nav="products"
+                        class="admin-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
+                        <span>Produtos & Mídia</span>
+                    </span>
+                    <span id="sidebarProductsCount" class="text-[11px] font-bold bg-zinc-800 text-zinc-200 px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button type="button" onclick="setAdminSection('orders')" data-nav="orders"
+                        class="admin-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
+                        <span>Pedidos & Mercado Pago</span>
+                    </span>
+                    <span id="sidebarOrdersCount" class="text-[11px] font-bold bg-[#009EE3]/20 text-sky-300 px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button type="button" onclick="setAdminSection('promotions')" data-nav="promotions"
+                        class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="tag" class="w-4 h-4 shrink-0"></i>
+                    <span>Cupons & Frete</span>
+                </button>
+
+                <p class="px-3 pt-5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Sistema & API</p>
+
+                <button type="button" onclick="setAdminSection('settings')" data-nav="settings"
+                        class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>Configurações da Loja & API</span>
+                </button>
+            </div>
+
+            <div class="p-4 border-t border-zinc-800/90 space-y-3">
+                <a href="index.html" target="_blank"
+                   class="w-full py-2.5 px-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white text-xs font-semibold rounded-xl flex items-center justify-between transition-colors">
+                    <span>Abrir Loja (index.html)</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-zinc-400"></i>
+                </a>
+                <div class="flex items-center gap-3 px-2 pt-1">
+                    <div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold text-white shrink-0">
+                        AD
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-white truncate">Admin NOVAH</p>
+                        <p class="text-[11px] text-zinc-400 truncate">admin@novahstore.com.br</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===================================================================== -->
+        <!-- DRAWER MOBILE / TABLET                                                -->
+        <!-- ===================================================================== -->
+        <div id="adminDrawerOverlay" onclick="toggleAdminDrawer(false)" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+        <aside id="adminDrawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[85vw] bg-novah-black text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between lg:hidden shadow-2xl">
+            <div>
+                <div class="h-16 px-5 flex items-center justify-between border-b border-zinc-800">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-white text-novah-black rounded-lg flex items-center justify-center font-display font-extrabold">N</div>
+                        <span class="font-display font-bold text-base">NOVAH<span class="font-light text-zinc-400">Store</span> Admin</span>
+                    </div>
+                    <button type="button" onclick="toggleAdminDrawer(false)" class="p-2 text-zinc-400 hover:text-white rounded-lg" aria-label="Fechar menu">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <nav class="p-4 space-y-1.5">
+                    <button type="button" onclick="setAdminSection('overview'); toggleAdminDrawer(false)" data-nav="overview"
+                            class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Visão Geral
+                    </button>
+                    <button type="button" onclick="setAdminSection('products'); toggleAdminDrawer(false)" data-nav="products"
+                            class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900">
+                        <i data-lucide="package" class="w-4 h-4"></i> Produtos & Mídia
+                    </button>
+                    <button type="button" onclick="setAdminSection('orders'); toggleAdminDrawer(false)" data-nav="orders"
+                            class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900">
+                        <i data-lucide="credit-card" class="w-4 h-4"></i> Pedidos & Mercado Pago
+                    </button>
+                    <button type="button" onclick="setAdminSection('promotions'); toggleAdminDrawer(false)" data-nav="promotions"
+                            class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900">
+                        <i data-lucide="tag" class="w-4 h-4"></i> Cupons & Frete
+                    </button>
+                    <button type="button" onclick="setAdminSection('settings'); toggleAdminDrawer(false)" data-nav="settings"
+                            class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900">
+                        <i data-lucide="settings" class="w-4 h-4"></i> Configurações da Loja & API
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-zinc-800">
+                <a href="index.html" target="_blank" class="w-full py-3 px-4 bg-white text-novah-black text-xs font-bold rounded-xl flex items-center justify-center gap-2">
+                    <i data-lucide="store" class="w-4 h-4"></i> Ver Loja Virtual
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===================================================================== -->
+        <!-- ÁREA PRINCIPAL                                                      -->
+        <!-- ===================================================================== -->
+        <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
+
+            <!-- HEADER SUPERIOR FIXO -->
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-zinc-200/90">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" onclick="toggleAdminDrawer(true)" class="lg:hidden p-2 -ml-2 text-zinc-700 hover:bg-zinc-100 rounded-xl shrink-0" aria-label="Abrir menu">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                        <div class="min-w-0">
+                            <h1 id="topHeaderTitle" class="font-display font-extrabold text-lg sm:text-2xl text-zinc-900 truncate">
+                                Visão Geral
+                            </h1>
+                            <p id="topHeaderSubtitle" class="hidden sm:block text-xs text-zinc-500 truncate">
+                                Painel administrativo da NOVAH Store
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <div class="hidden md:flex items-center bg-zinc-100 border border-transparent focus-within:border-zinc-300 focus-within:bg-white rounded-xl px-3 py-2 w-60 transition-all">
+                            <i data-lucide="search" class="w-4 h-4 text-zinc-400 mr-2 shrink-0"></i>
+                            <input type="text" id="globalQuickSearch" oninput="handleGlobalQuickSearch(this.value)"
+                                   placeholder="Busca rápida..."
+                                   class="bg-transparent text-xs w-full focus:outline-none text-zinc-800 placeholder-zinc-400">
+                        </div>
+
+                        <a href="index.html" target="_blank" title="Abrir Loja"
+                           class="p-2.5 sm:px-3.5 sm:py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Loja</span>
+                        </a>
+
+                        <button type="button" onclick="openProductEditorModal(null)"
+                                class="px-3.5 sm:px-4 py-2.5 bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm transition-colors whitespace-nowrap">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Novo Produto</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTEÚDO DINÂMICO -->
+            <main id="adminMainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+                <!-- Renderizado via JS -->
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: CRIAR / EDITAR PRODUTO + UPLOAD DE FOTO/VÍDEO PELO DISPOSITIVO -->
+    <!-- ===================================================================== -->
+    <div id="productEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-black/70 backdrop-blur-xs"
+         onclick="if(event.target === this) closeProductEditorModal()">
+        <div class="bg-white w-full max-w-4xl max-h-[94dvh] sm:max-h-[90vh] rounded-2xl sm:rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden animate-fade-in">
+
+            <!-- Topo Fixo -->
+            <div class="sticky top-0 z-20 px-4 sm:px-6 py-4 bg-white border-b border-zinc-200 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <h2 id="productModalTitle" class="font-display font-extrabold text-lg sm:text-xl text-zinc-900 truncate">
+                        Novo Produto
+                    </h2>
+                    <p class="text-xs text-zinc-500 truncate">
+                        Cadastre informações, estoque e envie fotos ou vídeos do dispositivo (vídeos sempre antes das fotos).
+                    </p>
+                </div>
+                <button type="button" onclick="closeProductEditorModal()" aria-label="Fechar modal"
+                        class="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Corpo Rolável -->
+            <form id="productEditorForm" onsubmit="saveProductFromModal(event)" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                <input type="hidden" id="editProductId">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Nome do Produto *</label>
+                        <input type="text" id="prodName" required placeholder="Ex: Jaqueta Corta-Vento Minimalist Noir"
+                               class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-novah-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Código / SKU *</label>
+                        <input type="text" id="prodSku" required placeholder="Ex: NVH-JK-001"
+                               class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:border-novah-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Categoria *</label>
+                        <select id="prodCategory" class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-medium bg-white focus:outline-none focus:border-novah-black">
+                            <option value="Moda">Moda</option>
+                            <option value="Tech">Tech</option>
+                            <option value="Acessórios">Acessórios</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Preço Atual (R$) *</label>
+                        <input type="number" id="prodPrice" required min="0.01" step="0.01" placeholder="349.90"
+                               class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-novah-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Preço Promocional / De: (R$)</label>
+                        <input type="number" id="prodOldPrice" min="0" step="0.01" placeholder="Opcional (ex: 429.90)"
+                               class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-novah-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Estoque Disponível *</label>
+                        <input type="number" id="prodStock" required min="0" step="1" placeholder="25"
+                               class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-novah-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Status do Produto</label>
+                        <select id="prodStatus" class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-medium bg-white focus:outline-none focus:border-novah-black">
+                            <option value="active">Ativo na Loja</option>
+                            <option value="paused">Pausado / Rascunho</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Cores (separadas por vírgula)</label>
+                        <input type="text" id="prodColors" placeholder="Preto Fosco, Cinza Grafite"
+                               class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-novah-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Tamanhos / Variações (separados por vírgula)</label>
+                        <input type="text" id="prodSizes" placeholder="P, M, G, GG ou Único"
+                               class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-novah-black">
+                    </div>
+
+                    <div class="md:col-span-2 flex flex-wrap gap-5 pt-1">
+                        <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-700 cursor-pointer">
+                            <input type="checkbox" id="prodIsNew" class="w-4 h-4 rounded accent-novah-black">
+                            <span>Marcar como Lançamento (NEW)</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-700 cursor-pointer">
+                            <input type="checkbox" id="prodFeatured" class="w-4 h-4 rounded accent-novah-black">
+                            <span>Exibir nos Destaques da Home</span>
+                        </label>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">Descrição do Produto</label>
+                        <textarea id="prodDescription" rows="3" placeholder="Descreva materiais, caimento, recursos e diferenciais..."
+                                  class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-novah-black"></textarea>
+                    </div>
+                </div>
+
+                <!-- GERENCIADOR DE MÍDIAS (UPLOAD PELO DISPOSITIVO + URL + VÍDEO SEMPRE PRIMEIRO) -->
+                <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-zinc-900 flex items-center gap-2">
+                                <i data-lucide="film" class="w-4 h-4 text-novah-black shrink-0"></i>
+                                <span>Fotos e Vídeos do Produto</span>
+                            </h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">
+                                Envie arquivos direto do dispositivo ou informe URL. Regra ativa: <strong>vídeos sempre antes das fotos</strong>.
+                            </p>
+                        </div>
+                        <span class="text-[11px] font-bold bg-novah-black text-white px-2.5 py-1 rounded-full self-start sm:self-auto shrink-0">
+                            Vídeo Primeiro
+                        </span>
+                    </div>
+
+                    <!-- Área de Upload do Dispositivo (Clique + Arrastar e Soltar) -->
+                    <div id="deviceMediaDropzone"
+                         ondragover="handleMediaDragOver(event)"
+                         ondragleave="handleMediaDragLeave(event)"
+                         ondrop="handleMediaDrop(event)"
+                         class="bg-white border-2 border-dashed border-zinc-300 hover:border-novah-black rounded-2xl p-4 sm:p-5 text-center transition-colors">
+                        <input type="file" id="deviceMediaFileInput" accept="image/*,video/*" multiple
+                               onchange="handleDeviceFilesSelected(this.files)" class="hidden">
+
+                        <div class="w-11 h-11 rounded-2xl bg-zinc-100 text-novah-black flex items-center justify-center mx-auto mb-2.5">
+                            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-zinc-900">
+                            Arraste fotos e vídeos do seu dispositivo aqui ou selecione os arquivos
+                        </p>
+                        <p class="text-[11px] text-zinc-500 mt-1">
+                            Aceita múltiplas fotos (JPG, PNG, WEBP) e vídeos (MP4, MOV, WEBM). Vídeos entram automaticamente na frente das fotos.
+                        </p>
+                        <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                            <button type="button" onclick="document.getElementById('deviceMediaFileInput').click()"
+                                    class="px-4 py-2 bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                                <span>Escolher do Dispositivo</span>
+                            </button>
+                            <span class="text-[11px] text-zinc-400">
+                                Arquivos locais ficam em prévia na sessão; ao conectar o backend, envie para seu storage (S3/R2/Supabase).
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Adição Opcional por URL -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <select id="newMediaType" class="sm:col-span-3 border border-zinc-200 bg-white rounded-xl px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-novah-black">
+                            <option value="video">Vídeo (URL)</option>
+                            <option value="image">Foto (URL)</option>
+                        </select>
+                        <input type="url" id="newMediaUrl" placeholder="Opcional: https://exemplo.com/midia.mp4 ou .jpg"
+                               class="sm:col-span-6 border border-zinc-200 bg-white rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-novah-black">
+                        <button type="button" onclick="addMediaItemToDraft()"
+                                class="sm:col-span-3 py-2.5 px-3.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
+                            <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>Adicionar URL</span>
+                        </button>
+                    </div>
+
+                    <!-- Lista de Mídias Ordenadas (Vídeos primeiro, depois Fotos) -->
+                    <div id="draftMediaList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                </div>
+
+                <!-- Rodapé Fixo Interno do Form -->
+                <div class="sticky bottom-0 z-20 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 px-4 sm:px-6 py-4 bg-white/95 backdrop-blur-md border-t border-zinc-200 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeProductEditorModal()"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-zinc-200 text-zinc-700 hover:bg-zinc-100 text-xs font-bold transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                            class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Salvar Produto</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: DETALHES DO PEDIDO & MERCADO PAGO                            -->
+    <!-- ===================================================================== -->
+    <div id="orderDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-xs"
+         onclick="if(event.target === this) closeOrderDetailModal()">
+        <div class="bg-white w-full max-w-2xl max-h-[90dvh] rounded-2xl sm:rounded-3xl shadow-2xl border border-zinc-200 flex flex-col overflow-hidden animate-fade-in">
+            <div class="px-5 py-4 border-b border-zinc-200 flex items-center justify-between">
+                <div>
+                    <h3 id="orderModalTitle" class="font-display font-extrabold text-lg text-zinc-900">Detalhes do Pedido</h3>
+                    <p id="orderModalSubtitle" class="text-xs text-zinc-500">Informações de pagamento e envio</p>
+                </div>
+                <button type="button" onclick="closeOrderDetailModal()" class="p-2 text-zinc-400 hover:text-black rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="orderModalBody" class="flex-1 overflow-y-auto p-5 space-y-5 text-sm"></div>
+            <div class="px-5 py-3.5 bg-zinc-50 border-t border-zinc-200 flex justify-end">
+                <button type="button" onclick="closeOrderDetailModal()" class="px-5 py-2 bg-novah-black text-white text-xs font-bold rounded-xl">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICAÇÕES -->
+    <div id="adminToastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
+
+    <script>
+        /**
+         * =====================================================================
+         * 1. DADOS INICIAIS & CONFIGURAÇÃO
+         * =====================================================================
+         */
+        const ADMIN_STORAGE_KEY = 'novah_admin_state_v1';
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'prod_01',
+                sku: 'NVH-JK-001',
+                name: 'Jaqueta Corta-Vento Minimalist Noir',
+                category: 'Moda',
+                price: 349.90,
+                oldPrice: 429.90,
+                stock: 18,
+                status: 'active',
+                isNew: true,
+                featured: true,
+                description: 'Tecido tecnológico repelente à água com corte estruturado contemporâneo.',
+                colors: ['Preto Fosco', 'Cinza Grafite'],
+                sizes: ['P', 'M', 'G', 'GG'],
+                media: [
+                    {
+                        type: 'video',
+                        url: 'https://assets.mixkit.co/videos/preview/mixkit-man-walking-on-the-street-in-a-black-jacket-34424-large.mp4',
+                        poster: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            },
+            {
+                id: 'prod_02',
+                sku: 'NVH-HP-002',
+                name: 'Fone Over-Ear ANC Studio Pro',
+                category: 'Tech',
+                price: 589.00,
+                oldPrice: 699.00,
+                stock: 11,
+                status: 'active',
+                isNew: true,
+                featured: true,
+                description: 'Cancelamento ativo de ruído híbrido, bateria de 45 horas e almofadas em couro proteico.',
+                colors: ['Obsidian Black', 'Silver'],
+                sizes: ['Único'],
+                media: [
+                    {
+                        type: 'video',
+                        url: 'https://assets.mixkit.co/videos/preview/mixkit-woman-listening-to-music-with-headphones-4838-large.mp4',
+                        poster: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            },
+            {
+                id: 'prod_03',
+                sku: 'NVH-WT-003',
+                name: 'Relógio Cronógrafo Chrono Carbon',
+                category: 'Acessórios',
+                price: 459.90,
+                oldPrice: null,
+                stock: 4,
+                status: 'active',
+                isNew: false,
+                featured: true,
+                description: 'Caixa em aço inoxidável 316L, vidro de safira e resistência à água de 10 ATM.',
+                colors: ['Preto / Couro', 'Aço Escovado'],
+                sizes: ['40mm', '44mm'],
+                media: [
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            },
+            {
+                id: 'prod_04',
+                sku: 'NVH-SN-004',
+                name: 'Tênis Urbano Runner Cloud White',
+                category: 'Moda',
+                price: 389.90,
+                oldPrice: 459.90,
+                stock: 0,
+                status: 'active',
+                isNew: true,
+                featured: true,
+                description: 'Design minimalista em couro legítimo com entressola de absorção de impacto.',
+                colors: ['Off-White', 'Areia'],
+                sizes: ['38', '39', '40', '41', '42', '43'],
+                media: [
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            },
+            {
+                id: 'prod_05',
+                sku: 'NVH-BG-005',
+                name: 'Mochila Executiva Impermeável Nomad',
+                category: 'Acessórios',
+                price: 279.90,
+                oldPrice: 329.90,
+                stock: 14,
+                status: 'paused',
+                isNew: false,
+                featured: false,
+                description: 'Compartimento acolchoado para notebook até 16" e zíperes selados.',
+                colors: ['Preto', 'Verde Oliva'],
+                sizes: ['22L'],
+                media: [
+                    {
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            }
+        ];
+
+        const DEFAULT_ORDERS = [
+            {
+                id: 'NVH-90412',
+                mpPaymentId: '8847291045',
+                customer: 'Lucas Mendes',
+                email: 'lucas.mendes@exemplo.com',
+                method: 'PIX',
+                paymentStatus: 'approved',
+                shippingStatus: 'Enviado',
+                trackingCode: 'BR992817465NV',
+                date: '12/12/2026 19:15',
+                total: 349.90,
+                address: 'Av. Paulista, 1000 - São Paulo/SP (01310-100)',
+                items: [{ name: 'Jaqueta Corta-Vento Minimalist Noir', qty: 1, price: 349.90, variant: 'G • Preto Fosco' }]
+            },
+            {
+                id: 'NVH-90411',
+                mpPaymentId: '8847285510',
+                customer: 'Camila Rocha',
+                email: 'camila.rocha@exemplo.com',
+                method: 'Cartão de Crédito',
+                paymentStatus: 'approved',
+                shippingStatus: 'Preparando envio',
+                trackingCode: '',
+                date: '12/12/2026 16:40',
+                total: 589.00,
+                address: 'Rua XV de Novembro, 420 - Curitiba/PR (80020-310)',
+                items: [{ name: 'Fone Over-Ear ANC Studio Pro', qty: 1, price: 589.00, variant: 'Único • Obsidian Black' }]
+            },
+            {
+                id: 'NVH-90410',
+                mpPaymentId: '8847260198',
+                customer: 'Rafael Costa',
+                email: 'rafael.costa@exemplo.com',
+                method: 'PIX',
+                paymentStatus: 'pending',
+                shippingStatus: 'Aguardando pagamento',
+                trackingCode: '',
+                date: '12/12/2026 15:05',
+                total: 459.90,
+                address: 'Rua das Flores, 85 - Belo Horizonte/MG (30110-010)',
+                items: [{ name: 'Relógio Cronógrafo Chrono Carbon', qty: 1, price: 459.90, variant: '42mm • Preto / Couro' }]
+            },
+            {
+                id: 'NVH-90408',
+                mpPaymentId: '8847190021',
+                customer: 'Marina Alves',
+                email: 'marina.alves@exemplo.com',
+                method: 'Boleto',
+                paymentStatus: 'in_process',
+                shippingStatus: 'Aguardando pagamento',
+                trackingCode: '',
+                date: '11/12/2026 11:20',
+                total: 279.90,
+                address: 'Av. Atlântica, 510 - Rio de Janeiro/RJ (22010-000)',
+                items: [{ name: 'Mochila Executiva Impermeável Nomad', qty: 1, price: 279.90, variant: '22L • Preto' }]
+            }
+        ];
+
+        const DEFAULT_COUPONS = [
+            { code: 'NOVAH10', discountPercent: 10, minOrder: 0, active: true },
+            { code: 'BEMVINDO15', discountPercent: 15, minOrder: 200, active: true }
+        ];
+
+        /**
+         * Regra obrigatória: vídeos sempre antes das fotos.
+         */
+        function sortMediaVideosFirst(mediaList) {
+            if (!Array.isArray(mediaList)) return [];
+            return [...mediaList].sort((a, b) => {
+                const aIsVideo = a?.type === 'video' ? 0 : 1;
+                const bIsVideo = b?.type === 'video' ? 0 : 1;
+                return aIsVideo - bIsVideo;
+            });
+        }
+
+        function normalizeProductMedia(product) {
+            const ordered = sortMediaVideosFirst(product.media || []);
+            const firstImage = ordered.find(m => m.type === 'image' && !m.isLocalUpload)?.url
+                || ordered.find(m => m.type === 'image')?.url
+                || product.image
+                || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80';
+
+            return {
+                ...product,
+                media: ordered,
+                image: firstImage
+            };
+        }
+
+        let adminState = {
+            section: 'overview',
+            products: DEFAULT_PRODUCTS.map(normalizeProductMedia),
+            orders: [...DEFAULT_ORDERS],
+            coupons: [...DEFAULT_COUPONS],
+            shipping: {
+                freeShippingMin: 299.00,
+                flatRate: 24.90
+            },
+            apiConfig: {
+                mpPublicKey: 'TEST-00000000-0000-0000-0000-000000000000',
+                mpAccessTokenMasked: 'APP_USR-••••••••••••••••••••••••••••',
+                mpWebhookUrl: 'https://sualoja.com.br/api/webhooks/mercadopago',
+                dbApiUrl: 'https://api.novahstore.com.br/v1',
+                storageBucketUrl: 'https://storage.novahstore.com.br/produtos',
+                sandboxMode: true
+            },
+            filters: {
+                productSearch: '',
+                productCategory: 'Todos',
+                productStatus: 'Todos',
+                orderStatus: 'Todos'
+            }
+        };
+
+        // Rascunho de mídia no modal de produto
+        let draftMediaItems = [];
+        let sessionBlobUrls = [];
+
+        function formatBRL(value) {
+            return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function formatFileSize(bytes) {
+            if (!bytes || bytes <= 0) return '';
+            const kb = bytes / 1024;
+            if (kb < 1024) return `${Math.max(1, Math.round(kb))} KB`;
+            return `${(kb / 1024).toFixed(1)} MB`;
+        }
+
+        function isEphemeralMediaUrl(url) {
+            return typeof url === 'string' && (url.startsWith('blob:') || url.startsWith('data:'));
+        }
+
+        function persistAdminState() {
+            try {
+                // Evita estourar o localStorage com URLs blob: ou base64 de vídeos pesados
+                const safeProducts = adminState.products.map(p => {
+                    const orderedMedia = sortMediaVideosFirst(p.media || []);
+                    const persistedMedia = orderedMedia.filter(m => !isEphemeralMediaUrl(m.url));
+                    const fallbackMedia = persistedMedia.length > 0
+                        ? persistedMedia
+                        : [{ type: 'image', url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80' }];
+
+                    return {
+                        ...p,
+                        media: fallbackMedia,
+                        image: isEphemeralMediaUrl(p.image) ? fallbackMedia[0].url : p.image
+                    };
+                });
+
+                const payload = {
+                    products: safeProducts,
+                    orders: adminState.orders,
+                    coupons: adminState.coupons,
+                    shipping: adminState.shipping,
+                    apiConfig: adminState.apiConfig
+                };
+
+                localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                console.warn('Aviso ao salvar no localStorage:', e);
+            }
+            updateSidebarCounters();
+        }
+
+        function loadAdminState() {
+            try {
+                const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+
+                if (Array.isArray(parsed.products) && parsed.products.length > 0) {
+                    adminState.products = parsed.products.map(normalizeProductMedia);
+                }
+                if (Array.isArray(parsed.orders)) {
+                    adminState.orders = parsed.orders;
+                }
+                if (Array.isArray(parsed.coupons)) {
+                    adminState.coupons = parsed.coupons;
+                }
+                if (parsed.shipping) {
+                    adminState.shipping = { ...adminState.shipping, ...parsed.shipping };
+                }
+                if (parsed.apiConfig) {
+                    adminState.apiConfig = { ...adminState.apiConfig, ...parsed.apiConfig };
+                }
+            } catch (e) {
+                console.error('Erro ao carregar estado do painel:', e);
+            }
+        }
+
+        function updateSidebarCounters() {
+            const pCount = document.getElementById('sidebarProductsCount');
+            const oCount = document.getElementById('sidebarOrdersCount');
+            if (pCount) pCount.textContent = adminState.products.length;
+            if (oCount) oCount.textContent = adminState.orders.length;
+        }
+
+        /**
+         * =====================================================================
+         * 2. NAVEGAÇÃO & DRAWER RESPONSIVO
+         * =====================================================================
+         */
+        const SECTION_META = {
+            overview: {
+                title: 'Visão Geral',
+                subtitle: 'Resumo de vendas, estoque e status de pagamentos da NOVAH Store'
+            },
+            products: {
+                title: 'Produtos & Mídia',
+                subtitle: 'Gerencie catálogo, preços, estoque, fotos e vídeos (vídeos sempre primeiro)'
+            },
+            orders: {
+                title: 'Pedidos & Mercado Pago',
+                subtitle: 'Acompanhe transações PIX, cartão e boleto e atualize o envio'
+            },
+            promotions: {
+                title: 'Cupons & Frete',
+                subtitle: 'Configure códigos promocionais e regras de entrega'
+            },
+            settings: {
+                title: 'Configurações da Loja & API',
+                subtitle: 'Credenciais Mercado Pago, endpoints de banco/storage e exportação JSON'
+            }
+        };
+
+        function setAdminSection(sectionKey) {
+            if (!SECTION_META[sectionKey]) sectionKey = 'overview';
+            adminState.section = sectionKey;
+
+            const meta = SECTION_META[sectionKey];
+            document.getElementById('topHeaderTitle').textContent = meta.title;
+            document.getElementById('topHeaderSubtitle').textContent = meta.subtitle;
+
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === sectionKey;
+                btn.classList.toggle('bg-white', isActive);
+                btn.classList.toggle('text-novah-black', isActive);
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('text-zinc-300', !isActive);
+                btn.classList.toggle('font-medium', !isActive);
+            });
+
+            renderAdminSection();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAdminDrawer(open) {
+            const overlay = document.getElementById('adminDrawerOverlay');
+            const drawer = document.getElementById('adminDrawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('-translate-x-full'), 10);
+            } else {
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 280);
+            }
+        }
+
+        function handleGlobalQuickSearch(value) {
+            adminState.filters.productSearch = value;
+            if (adminState.section === 'products') {
+                renderAdminSection();
+            }
+        }
+
+        function renderAdminSection() {
+            const container = document.getElementById('adminMainContent');
+            switch (adminState.section) {
+                case 'overview':
+                    container.innerHTML = renderOverviewSection();
+                    break;
+                case 'products':
+                    container.innerHTML = renderProductsSection();
+                    break;
+                case 'orders':
+                    container.innerHTML = renderOrdersSection();
+                    break;
+                case 'promotions':
+                    container.innerHTML = renderPromotionsSection();
+                    break;
+                case 'settings':
+                    container.innerHTML = renderSettingsSection();
+                    break;
+                default:
+                    container.innerHTML = renderOverviewSection();
+            }
+            updateSidebarCounters();
+            lucide.createIcons();
+        }
+
+        /**
+         * =====================================================================
+         * 3. SEÇÃO 1: VISÃO GERAL
+         * =====================================================================
+         */
+        function renderOverviewSection() {
+            const approvedOrders = adminState.orders.filter(o => o.paymentStatus === 'approved');
+            const revenue = approvedOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+            const avgTicket = approvedOrders.length > 0 ? revenue / approvedOrders.length : 0;
+            const activeProductsCount = adminState.products.filter(p => p.status === 'active').length;
+            const lowStockProducts = adminState.products.filter(p => Number(p.stock) <= 5);
+
+            return `
+                <div class="space-y-6 animate-fade-in">
+                    <!-- KPIs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                        <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-2xs">
+                            <div class="flex items-center justify-between text-xs font-semibold text-zinc-500 mb-2">
+                                <span>Faturamento Aprovado</span>
+                                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                    <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p class="font-display font-extrabold text-2xl text-zinc-900">${formatBRL(revenue)}</p>
+                            <p class="text-[11px] text-emerald-600 font-medium mt-1">${approvedOrders.length} pedidos pagos via Mercado Pago</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-2xs">
+                            <div class="flex items-center justify-between text-xs font-semibold text-zinc-500 mb-2">
+                                <span>Total de Pedidos</span>
+                                <span class="w-8 h-8 rounded-xl bg-sky-50 text-[#009EE3] flex items-center justify-center">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p class="font-display font-extrabold text-2xl text-zinc-900">${adminState.orders.length}</p>
+                            <p class="text-[11px] text-zinc-500 mt-1">PIX, Cartão de Crédito e Boleto</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-2xs">
+                            <div class="flex items-center justify-between text-xs font-semibold text-zinc-500 mb-2">
+                                <span>Ticket Médio</span>
+                                <span class="w-8 h-8 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p class="font-display font-extrabold text-2xl text-zinc-900">${formatBRL(avgTicket)}</p>
+                            <p class="text-[11px] text-zinc-500 mt-1">Baseado em pedidos aprovados</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-2xs">
+                            <div class="flex items-center justify-between text-xs font-semibold text-zinc-500 mb-2">
+                                <span>Produtos Ativos</span>
+                                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                    <i data-lucide="package-check" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p class="font-display font-extrabold text-2xl text-zinc-900">${activeProductsCount} <span class="text-sm font-normal text-zinc-400">/ ${adminState.products.length}</span></p>
+                            <p class="text-[11px] text-zinc-500 mt-1">${lowStockProducts.length} com estoque baixo ou zerado</p>
+                        </div>
+                    </div>
+
+                    <!-- Pedidos Recentes + Estoque Baixo -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                        <div class="xl:col-span-7 bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h2 class="font-display font-bold text-base sm:text-lg text-zinc-900">Pedidos Recentes</h2>
+                                <button type="button" onclick="setAdminSection('orders')" class="text-xs font-bold text-[#009EE3] hover:underline">
+                                    Ver todos
+                                </button>
+                            </div>
+
+                            <div class="divide-y divide-zinc-100">
+                                ${adminState.orders.slice(0, 4).map(order => `
+                                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                <span class="font-mono text-xs font-bold text-zinc-900">#${order.id}</span>
+                                                <span class="text-xs font-semibold text-zinc-700 truncate">${order.customer}</span>
+                                                ${renderPaymentStatusBadge(order.paymentStatus)}
+                                            </div>
+                                            <p class="text-[11px] text-zinc-500 mt-0.5">${order.method} • ${order.date} • ID MP: ${order.mpPaymentId}</p>
+                                        </div>
+                                        <div class="flex items-center justify-between sm:justify-end gap-3">
+                                            <span class="font-display font-bold text-sm text-zinc-900">${formatBRL(order.total)}</span>
+                                            <button type="button" onclick="openOrderDetailModal('${order.id}')" class="text-xs font-semibold text-zinc-600 hover:text-black underline">
+                                                Detalhes
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="xl:col-span-5 bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h2 class="font-display font-bold text-base sm:text-lg text-zinc-900">Alerta de Estoque</h2>
+                                <button type="button" onclick="setAdminSection('products')" class="text-xs font-bold text-zinc-700 hover:underline">
+                                    Gerenciar
+                                </button>
+                            </div>
+
+                            ${lowStockProducts.length > 0 ? `
+                                <div class="space-y-3">
+                                    ${lowStockProducts.map(prod => `
+                                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-50 border border-zinc-200/70">
+                                            <div class="flex items-center gap-3 min-w-0">
+                                                <img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://placehold.co/80x80/18181b/ffffff?text=N'" class="w-11 h-11 rounded-lg object-cover bg-zinc-200 shrink-0">
+                                                <div class="min-w-0">
+                                                    <p class="text-xs font-bold text-zinc-900 truncate">${prod.name}</p>
+                                                    <p class="text-[11px] text-zinc-500 font-mono">${prod.sku}</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${Number(prod.stock) === 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">
+                                                ${Number(prod.stock) === 0 ? 'Sem estoque' : `${prod.stock} un.`}
+                                            </span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : `
+                                <p class="text-xs text-zinc-500 py-6 text-center bg-zinc-50 rounded-xl">
+                                    Todos os produtos possuem estoque confortável.
+                                </p>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 4. SEÇÃO 2: PRODUTOS & MÍDIA (100% RESPONSIVA + VÍDEOS PRIMEIRO)
+         * =====================================================================
+         */
+        function getFilteredAdminProducts() {
+            const term = (adminState.filters.productSearch || '').trim().toLowerCase();
+            const cat = adminState.filters.productCategory;
+            const st = adminState.filters.productStatus;
+
+            return adminState.products.filter(p => {
+                const matchCat = cat === 'Todos' || p.category === cat;
+
+                let matchStatus = true;
+                if (st === 'active') matchStatus = p.status === 'active' && Number(p.stock) > 0;
+                else if (st === 'paused') matchStatus = p.status === 'paused';
+                else if (st === 'out_of_stock') matchStatus = Number(p.stock) <= 0;
+
+                const hay = [p.name, p.sku, p.category, ...(p.colors || [])].join(' ').toLowerCase();
+                const matchSearch = !term || hay.includes(term);
+
+                return matchCat && matchStatus && matchSearch;
+            });
+        }
+
+        function renderProductStatusBadge(product) {
+            if (Number(product.stock) <= 0) {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Sem estoque</span>`;
+            }
+            if (product.status === 'paused') {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Pausado</span>`;
+            }
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Ativo</span>`;
+        }
+
+        function renderProductsSection() {
+            const f = adminState.filters;
+            const filtered = getFilteredAdminProducts();
+            const categories = ['Todos', 'Moda', 'Tech', 'Acessórios'];
+
+            return `
+                <div class="space-y-5 animate-fade-in">
+                    <!-- Barra de Filtros Responsiva -->
+                    <div class="bg-white rounded-2xl border border-zinc-200/80 p-4 sm:p-5 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                            <div class="md:col-span-6 relative">
+                                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" value="${(f.productSearch || '').replace(/"/g, '&quot;')}"
+                                       oninput="adminState.filters.productSearch = this.value; renderAdminSection();"
+                                       placeholder="Buscar por nome, SKU ou categoria..."
+                                       class="w-full bg-zinc-50 focus:bg-white border border-zinc-200 focus:border-novah-black rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm focus:outline-none">
+                            </div>
+
+                            <div class="md:col-span-3">
+                                <select onchange="adminState.filters.productStatus = this.value; renderAdminSection();"
+                                        class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-zinc-800 focus:outline-none focus:border-novah-black">
+                                    <option value="Todos" ${f.productStatus === 'Todos' ? 'selected' : ''}>Status: Todos</option>
+                                    <option value="active" ${f.productStatus === 'active' ? 'selected' : ''}>Ativo</option>
+                                    <option value="paused" ${f.productStatus === 'paused' ? 'selected' : ''}>Pausado</option>
+                                    <option value="out_of_stock" ${f.productStatus === 'out_of_stock' ? 'selected' : ''}>Sem estoque</option>
+                                </select>
+                            </div>
+
+                            <div class="md:col-span-3 flex justify-stretch md:justify-end">
+                                <button type="button" onclick="openProductEditorModal(null)"
+                                        class="w-full justify-center px-4 py-2.5 bg-novah-black hover:bg-zinc-800 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center gap-2 transition-colors whitespace-nowrap">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Novo Produto</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-zinc-100">
+                            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                                ${categories.map(cat => `
+                                    <button type="button" onclick="adminState.filters.productCategory = '${cat}'; renderAdminSection();"
+                                            class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${f.productCategory === cat ? 'bg-novah-black text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'}">
+                                        ${cat}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <span class="text-xs font-medium text-zinc-500">
+                                ${filtered.length} ${filtered.length === 1 ? 'produto' : 'produtos'}
+                            </span>
+                        </div>
+                    </div>
+
+                    ${filtered.length > 0 ? `
+                        <!-- VISUALIZAÇÃO MOBILE & TABLET (CARDS EMPILHADOS, SEM ESTOURO) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:hidden gap-4">
+                            ${filtered.map(prod => {
+                                const orderedMedia = sortMediaVideosFirst(prod.media || []);
+                                const videoCount = orderedMedia.filter(m => m.type === 'video').length;
+                                const photoCount = orderedMedia.filter(m => m.type === 'image').length;
+
+                                return `
+                                    <div class="bg-white rounded-2xl border border-zinc-200/80 p-4 space-y-3.5 shadow-2xs">
+                                        <div class="flex items-start gap-3.5">
+                                            <img src="${prod.image}" alt="${prod.name}"
+                                                 onerror="this.src='https://placehold.co/120x120/18181b/ffffff?text=NOVAH'"
+                                                 class="w-16 h-20 rounded-xl object-cover bg-zinc-100 shrink-0 border border-zinc-200/60">
+                                            <div class="min-w-0 flex-1">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <span class="text-[11px] font-mono text-zinc-500 truncate">${prod.sku}</span>
+                                                    ${renderProductStatusBadge(prod)}
+                                                </div>
+                                                <h3 class="font-display font-bold text-sm text-zinc-900 mt-1 line-clamp-2">${prod.name}</h3>
+                                                <p class="text-[11px] text-zinc-500 mt-0.5">${prod.category}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-between text-xs bg-zinc-50 rounded-xl px-3 py-2 border border-zinc-200/60">
+                                            <div>
+                                                <span class="text-zinc-500">Preço:</span>
+                                                <strong class="text-zinc-900 ml-1">${formatBRL(prod.price)}</strong>
+                                            </div>
+                                            <div>
+                                                <span class="text-zinc-500">Estoque:</span>
+                                                <strong class="text-zinc-900 ml-1">${prod.stock} un.</strong>
+                                            </div>
+                                            <div class="text-[11px] font-semibold text-zinc-700">
+                                                ${videoCount > 0 ? `▶ ${videoCount}v • ` : ''}${photoCount} foto(s)
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center gap-2 pt-1">
+                                            <button type="button" onclick="openProductEditorModal('${prod.id}')"
+                                                    class="flex-1 py-2 px-3 bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5">
+                                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar
+                                            </button>
+                                            <button type="button" onclick="toggleProductActiveStatus('${prod.id}')"
+                                                    class="py-2 px-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-semibold rounded-xl">
+                                                ${prod.status === 'active' ? 'Pausar' : 'Ativar'}
+                                            </button>
+                                            <button type="button" onclick="deleteProductById('${prod.id}')" aria-label="Excluir produto"
+                                                    class="p-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- VISUALIZAÇÃO DESKTOP (TABELA LIMPA) -->
+                        <div class="hidden lg:block bg-white rounded-2xl border border-zinc-200/80 overflow-hidden shadow-2xs">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-zinc-200 bg-zinc-50/80 text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                                            <th class="py-3.5 px-5">Produto</th>
+                                            <th class="py-3.5 px-4">Categoria</th>
+                                            <th class="py-3.5 px-4">Mídia (Vídeo Primeiro)</th>
+                                            <th class="py-3.5 px-4">Preço</th>
+                                            <th class="py-3.5 px-4">Estoque</th>
+                                            <th class="py-3.5 px-4">Status</th>
+                                            <th class="py-3.5 px-5 text-right">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-zinc-100 text-sm">
+                                        ${filtered.map(prod => {
+                                            const orderedMedia = sortMediaVideosFirst(prod.media || []);
+                                            const videoCount = orderedMedia.filter(m => m.type === 'video').length;
+                                            const photoCount = orderedMedia.filter(m => m.type === 'image').length;
+
+                                            return `
+                                                <tr class="hover:bg-zinc-50/60 transition-colors">
+                                                    <td class="py-3.5 px-5">
+                                                        <div class="flex items-center gap-3.5">
+                                                            <img src="${prod.image}" alt="${prod.name}"
+                                                                 onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=NOVAH'"
+                                                                 class="w-12 h-14 rounded-xl object-cover bg-zinc-100 border border-zinc-200/70 shrink-0">
+                                                            <div class="min-w-0">
+                                                                <p class="font-display font-bold text-zinc-900 truncate max-w-xs">${prod.name}</p>
+                                                                <p class="text-xs font-mono text-zinc-400">${prod.sku}</p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="py-3.5 px-4 text-xs font-semibold text-zinc-700 whitespace-nowrap">${prod.category}</td>
+                                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                                        <div class="flex items-center gap-1.5 text-xs">
+                                                            ${videoCount > 0 ? `
+                                                                <span class="bg-sky-50 text-[#007EB5] border border-sky-200 font-bold px-2 py-0.5 rounded-full">
+                                                                    ▶ ${videoCount} vídeo${videoCount > 1 ? 's' : ''}
+                                                                </span>
+                                                            ` : ''}
+                                                            <span class="bg-zinc-100 text-zinc-700 font-semibold px-2 py-0.5 rounded-full">
+                                                                ${photoCount} foto${photoCount !== 1 ? 's' : ''}
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                                        <span class="font-display font-bold text-zinc-900">${formatBRL(prod.price)}</span>
+                                                        ${prod.oldPrice ? `<span class="block text-[11px] text-zinc-400 line-through">${formatBRL(prod.oldPrice)}</span>` : ''}
+                                                    </td>
+                                                    <td class="py-3.5 px-4 text-xs font-bold text-zinc-800 whitespace-nowrap">${prod.stock} un.</td>
+                                                    <td class="py-3.5 px-4 whitespace-nowrap">${renderProductStatusBadge(prod)}</td>
+                                                    <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                                                        <div class="inline-flex items-center gap-1.5">
+                                                            <button type="button" onclick="openProductEditorModal('${prod.id}')" title="Editar"
+                                                                    class="p-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors">
+                                                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                                                            </button>
+                                                            <button type="button" onclick="toggleProductActiveStatus('${prod.id}')" title="${prod.status === 'active' ? 'Pausar' : 'Ativar'}"
+                                                                    class="p-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition-colors">
+                                                                <i data-lucide="${prod.status === 'active' ? 'pause-circle' : 'play-circle'}" class="w-4 h-4"></i>
+                                                            </button>
+                                                            <button type="button" onclick="deleteProductById('${prod.id}')" title="Excluir"
+                                                                    class="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors">
+                                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="bg-white rounded-2xl border border-zinc-200 p-10 text-center space-y-3">
+                            <i data-lucide="package-search" class="w-10 h-10 text-zinc-300 mx-auto"></i>
+                            <h3 class="font-display font-bold text-base text-zinc-900">Nenhum produto encontrado</h3>
+                            <p class="text-xs text-zinc-500">Altere os filtros de busca ou cadastre um novo produto.</p>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function revokeSessionMediaUrls() {
+            sessionBlobUrls.forEach(url => {
+                try {
+                    URL.revokeObjectURL(url);
+                } catch (e) {}
+            });
+            sessionBlobUrls = [];
+        }
+
+        function openProductEditorModal(productId) {
+            revokeSessionMediaUrls();
+            const modal = document.getElementById('productEditorModal');
+            const titleEl = document.getElementById('productModalTitle');
+
+            if (productId) {
+                const prod = adminState.products.find(p => p.id === productId);
+                if (!prod) return;
+
+                titleEl.textContent = `Editar Produto • ${prod.sku}`;
+                document.getElementById('editProductId').value = prod.id;
+                document.getElementById('prodName').value = prod.name;
+                document.getElementById('prodSku').value = prod.sku;
+                document.getElementById('prodCategory').value = prod.category;
+                document.getElementById('prodPrice').value = prod.price;
+                document.getElementById('prodOldPrice').value = prod.oldPrice || '';
+                document.getElementById('prodStock').value = prod.stock;
+                document.getElementById('prodStatus').value = prod.status || 'active';
+                document.getElementById('prodColors').value = (prod.colors || []).join(', ');
+                document.getElementById('prodSizes').value = (prod.sizes || []).join(', ');
+                document.getElementById('prodIsNew').checked = Boolean(prod.isNew);
+                document.getElementById('prodFeatured').checked = Boolean(prod.featured);
+                document.getElementById('prodDescription').value = prod.description || '';
+
+                draftMediaItems = sortMediaVideosFirst((prod.media || []).map(m => ({ ...m })));
+            } else {
+                titleEl.textContent = 'Novo Produto';
+                document.getElementById('productEditorForm').reset();
+                document.getElementById('editProductId').value = '';
+                document.getElementById('prodStatus').value = 'active';
+                document.getElementById('prodColors').value = 'Preto, Off-White';
+                document.getElementById('prodSizes').value = 'P, M, G, GG';
+                draftMediaItems = [];
+            }
+
+            const fileInput = document.getElementById('deviceMediaFileInput');
+            if (fileInput) fileInput.value = '';
+            document.getElementById('newMediaUrl').value = '';
+
+            renderDraftMediaList();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductEditorModal() {
+            const modal = document.getElementById('productEditorModal');
+            modal.querySelectorAll('video').forEach(v => v.pause());
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleMediaDragOver(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const zone = document.getElementById('deviceMediaDropzone');
+            if (zone) zone.classList.add('border-novah-black', 'bg-zinc-100/70');
+        }
+
+        function handleMediaDragLeave(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const zone = document.getElementById('deviceMediaDropzone');
+            if (zone) zone.classList.remove('border-novah-black', 'bg-zinc-100/70');
+        }
+
+        function handleMediaDrop(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const zone = document.getElementById('deviceMediaDropzone');
+            if (zone) zone.classList.remove('border-novah-black', 'bg-zinc-100/70');
+
+            const files = event.dataTransfer?.files;
+            if (files && files.length > 0) {
+                handleDeviceFilesSelected(files);
+            }
+        }
+
+        function handleDeviceFilesSelected(fileList) {
+            if (!fileList || fileList.length === 0) return;
+
+            let addedVideos = 0;
+            let addedImages = 0;
+
+            Array.from(fileList).forEach(file => {
+                const isVideo = file.type.startsWith('video/');
+                const isImage = file.type.startsWith('image/');
+                if (!isVideo && !isImage) return;
+
+                const blobUrl = URL.createObjectURL(file);
+                sessionBlobUrls.push(blobUrl);
+
+                if (isVideo) {
+                    draftMediaItems.push({
+                        type: 'video',
+                        url: blobUrl,
+                        poster: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80',
+                        fileName: file.name,
+                        fileSize: formatFileSize(file.size),
+                        isLocalUpload: true
+                    });
+                    addedVideos += 1;
+                } else {
+                    draftMediaItems.push({
+                        type: 'image',
+                        url: blobUrl,
+                        fileName: file.name,
+                        fileSize: formatFileSize(file.size),
+                        isLocalUpload: true
+                    });
+                    addedImages += 1;
+                }
+            });
+
+            const inputEl = document.getElementById('deviceMediaFileInput');
+            if (inputEl) inputEl.value = '';
+
+            if (addedVideos + addedImages === 0) {
+                showToast('Selecione arquivos de imagem ou vídeo válidos.', 'error');
+                return;
+            }
+
+            draftMediaItems = sortMediaVideosFirst(draftMediaItems);
+            renderDraftMediaList();
+            showToast(
+                `${addedVideos + addedImages} arquivo(s) do dispositivo adicionado(s)${addedVideos > 0 ? ' (vídeos primeiro)' : ''}.`,
+                'success'
+            );
+        }
+
+        function addMediaItemToDraft() {
+            const type = document.getElementById('newMediaType').value;
+            const urlInput = document.getElementById('newMediaUrl');
+            const url = urlInput.value.trim();
+
+            if (!url) {
+                showToast('Informe a URL da foto ou vídeo.', 'error');
+                return;
+            }
+
+            const entry = type === 'video'
+                ? { type: 'video', url, poster: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80' }
+                : { type: 'image', url };
+
+            draftMediaItems.push(entry);
+            draftMediaItems = sortMediaVideosFirst(draftMediaItems);
+            urlInput.value = '';
+            renderDraftMediaList();
+            showToast(type === 'video' ? 'Vídeo adicionado antes das fotos!' : 'Foto adicionada à galeria.', 'success');
+        }
+
+        function removeDraftMedia(index) {
+            const item = draftMediaItems[index];
+            if (item?.isLocalUpload && item.url) {
+                try {
+                    URL.revokeObjectURL(item.url);
+                } catch (e) {}
+            }
+            draftMediaItems.splice(index, 1);
+            draftMediaItems = sortMediaVideosFirst(draftMediaItems);
+            renderDraftMediaList();
+        }
+
+        function renderDraftMediaList() {
+            draftMediaItems = sortMediaVideosFirst(draftMediaItems);
+            const listEl = document.getElementById('draftMediaList');
+            if (!listEl) return;
+
+            if (draftMediaItems.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-full text-xs text-zinc-500 bg-white border border-dashed border-zinc-300 rounded-xl p-4 text-center">
+                        Nenhuma mídia adicionada ainda. Envie arquivos do dispositivo ou adicione uma URL.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = draftMediaItems.map((item, idx) => {
+                const isVideo = item.type === 'video';
+                const thumbSrc = isVideo
+                    ? (item.poster || 'https://placehold.co/300x300/09090b/ffffff?text=VIDEO')
+                    : item.url;
+                const caption = item.fileName
+                    ? `${item.fileName}${item.fileSize ? ` (${item.fileSize})` : ''}`
+                    : item.url;
+
+                return `
+                    <div class="relative rounded-xl overflow-hidden bg-zinc-200 aspect-square border border-zinc-200">
+                        ${isVideo && item.isLocalUpload ? `
+                            <video src="${item.url}" muted playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>
+                        ` : `
+                            <img src="${thumbSrc}" alt="Mídia ${idx + 1}" onerror="this.src='https://placehold.co/300x300/18181b/ffffff?text=NOVAH'" class="w-full h-full object-cover">
+                        `}
+
+                        <div class="absolute top-1.5 left-1.5 flex items-center gap-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isVideo ? 'bg-[#009EE3] text-white' : 'bg-black/75 text-white'}">
+                                ${isVideo ? '▶ Vídeo' : 'Foto'}
+                            </span>
+                            <span class="text-[10px] font-bold bg-white/95 text-zinc-900 px-1.5 py-0.5 rounded-full">
+                                #${idx + 1}
+                            </span>
+                        </div>
+
+                        <button type="button" onclick="removeDraftMedia(${idx})" title="Remover mídia"
+                                class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-xs hover:bg-rose-700">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+
+                        <div class="absolute bottom-0 inset-x-0 bg-black/75 text-white text-[10px] px-2 py-1 truncate" title="${caption.replace(/"/g, '&quot;')}">
+                            ${caption}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function saveProductFromModal(event) {
+            event.preventDefault();
+
+            const existingId = document.getElementById('editProductId').value;
+            const name = document.getElementById('prodName').value.trim();
+            const sku = document.getElementById('prodSku').value.trim();
+            const category = document.getElementById('prodCategory').value;
+            const price = Number(document.getElementById('prodPrice').value);
+            const oldPriceRaw = document.getElementById('prodOldPrice').value;
+            const oldPrice = oldPriceRaw ? Number(oldPriceRaw) : null;
+            const stock = Math.max(0, parseInt(document.getElementById('prodStock').value, 10) || 0);
+            const status = document.getElementById('prodStatus').value;
+            const isNew = document.getElementById('prodIsNew').checked;
+            const featured = document.getElementById('prodFeatured').checked;
+            const description = document.getElementById('prodDescription').value.trim();
+
+            const colors = document.getElementById('prodColors').value
+                .split(',').map(s => s.trim()).filter(Boolean);
+            const sizes = document.getElementById('prodSizes').value
+                .split(',').map(s => s.trim()).filter(Boolean);
+
+            const orderedMedia = sortMediaVideosFirst(draftMediaItems.length > 0 ? draftMediaItems : [
+                { type: 'image', url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80' }
+            ]);
+
+            const firstPhoto = orderedMedia.find(m => m.type === 'image')?.url
+                || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80';
+
+            if (existingId) {
+                const idx = adminState.products.findIndex(p => p.id === existingId);
+                if (idx > -1) {
+                    adminState.products[idx] = {
+                        ...adminState.products[idx],
+                        name,
+                        sku,
+                        category,
+                        price,
+                        oldPrice,
+                        stock,
+                        status,
+                        isNew,
+                        featured,
+                        description,
+                        colors: colors.length > 0 ? colors : ['Padrão'],
+                        sizes: sizes.length > 0 ? sizes : ['Único'],
+                        media: orderedMedia,
+                        image: firstPhoto
+                    };
+                }
+                showToast('Produto atualizado (vídeos posicionados antes das fotos)!', 'success');
+            } else {
+                const newProd = {
+                    id: 'prod_' + Date.now(),
+                    sku: sku || ('NVH-' + Math.floor(100 + Math.random() * 899)),
+                    name,
+                    category,
+                    price,
+                    oldPrice,
+                    stock,
+                    status,
+                    isNew,
+                    featured,
+                    description,
+                    colors: colors.length > 0 ? colors : ['Padrão'],
+                    sizes: sizes.length > 0 ? sizes : ['Único'],
+                    media: orderedMedia,
+                    image: firstPhoto
+                };
+                adminState.products.unshift(newProd);
+                showToast('Novo produto cadastrado na NOVAH Store!', 'success');
+            }
+
+            persistAdminState();
+            closeProductEditorModal();
+            renderAdminSection();
+        }
+
+        function toggleProductActiveStatus(productId) {
+            const prod = adminState.products.find(p => p.id === productId);
+            if (!prod) return;
+            prod.status = prod.status === 'active' ? 'paused' : 'active';
+            persistAdminState();
+            renderAdminSection();
+            showToast(`Produto "${prod.name}" ${prod.status === 'active' ? 'ativado' : 'pausado'}.`, 'info');
+        }
+
+        function deleteProductById(productId) {
+            adminState.products = adminState.products.filter(p => p.id !== productId);
+            persistAdminState();
+            renderAdminSection();
+            showToast('Produto removido do catálogo.', 'info');
+        }
+
+        /**
+         * =====================================================================
+         * 5. SEÇÃO 3: PEDIDOS & MERCADO PAGO
+         * =====================================================================
+         */
+        function renderPaymentStatusBadge(status) {
+            const map = {
+                approved: { label: 'Aprovado', cls: 'bg-emerald-100 text-emerald-700' },
+                pending: { label: 'Pendente', cls: 'bg-amber-100 text-amber-800' },
+                in_process: { label: 'Em análise', cls: 'bg-sky-100 text-[#007EB5]' },
+                cancelled: { label: 'Cancelado', cls: 'bg-rose-100 text-rose-700' }
+            };
+            const item = map[status] || { label: status, cls: 'bg-zinc-100 text-zinc-700' };
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.cls}">${item.label}</span>`;
+        }
+
+        function renderOrdersSection() {
+            const stFilter = adminState.filters.orderStatus;
+            const orders = stFilter === 'Todos'
+                ? adminState.orders
+                : adminState.orders.filter(o => o.paymentStatus === stFilter);
+
+            return `
+                <div class="space-y-5 animate-fade-in">
+                    <div class="bg-white rounded-2xl border border-zinc-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                            ${[
+                                { key: 'Todos', label: 'Todos' },
+                                { key: 'approved', label: 'Aprovado' },
+                                { key: 'pending', label: 'Pendente' },
+                                { key: 'in_process', label: 'Em análise' },
+                                { key: 'cancelled', label: 'Cancelado' }
+                            ].map(tab => `
+                                <button type="button" onclick="adminState.filters.orderStatus = '${tab.key}'; renderAdminSection();"
+                                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${stFilter === tab.key ? 'bg-[#009EE3] text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'}">
+                                    ${tab.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <span class="text-xs text-zinc-500 font-medium">${orders.length} pedido(s)</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        ${orders.map(order => `
+                            <div class="bg-white rounded-2xl border border-zinc-200/80 p-4 sm:p-5 space-y-4">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-zinc-100">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="font-mono text-sm font-extrabold text-zinc-900">#${order.id}</span>
+                                            ${renderPaymentStatusBadge(order.paymentStatus)}
+                                            <span class="text-xs font-semibold text-zinc-600 bg-zinc-100 px-2.5 py-0.5 rounded-full">${order.method}</span>
+                                        </div>
+                                        <p class="text-xs text-zinc-500 mt-1">
+                                            Cliente: <strong class="text-zinc-800">${order.customer}</strong> (${order.email}) • ${order.date}
+                                        </p>
+                                        <p class="text-[11px] font-mono text-zinc-400 mt-0.5">
+                                            ID Pagamento Mercado Pago: ${order.mpPaymentId}
+                                        </p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between md:justify-end gap-3">
+                                        <span class="font-display font-extrabold text-lg text-zinc-900">${formatBRL(order.total)}</span>
+                                        <button type="button" onclick="openOrderDetailModal('${order.id}')"
+                                                class="px-3.5 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold rounded-xl">
+                                            Ver Pedido
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-zinc-500 mb-1">Status de Pagamento (MP)</label>
+                                        <select onchange="updateOrderPaymentStatus('${order.id}', this.value)"
+                                                class="w-full border border-zinc-200 rounded-xl px-3 py-2 text-xs font-semibold bg-zinc-50 focus:outline-none focus:border-novah-black">
+                                            <option value="approved" ${order.paymentStatus === 'approved' ? 'selected' : ''}>Aprovado</option>
+                                            <option value="pending" ${order.paymentStatus === 'pending' ? 'selected' : ''}>Pendente</option>
+                                            <option value="in_process" ${order.paymentStatus === 'in_process' ? 'selected' : ''}>Em análise</option>
+                                            <option value="cancelled" ${order.paymentStatus === 'cancelled' ? 'selected' : ''}>Cancelado</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-zinc-500 mb-1">Status de Envio</label>
+                                        <select onchange="updateOrderShippingStatus('${order.id}', this.value)"
+                                                class="w-full border border-zinc-200 rounded-xl px-3 py-2 text-xs font-semibold bg-zinc-50 focus:outline-none focus:border-novah-black">
+                                            <option value="Aguardando pagamento" ${order.shippingStatus === 'Aguardando pagamento' ? 'selected' : ''}>Aguardando pagamento</option>
+                                            <option value="Preparando envio" ${order.shippingStatus === 'Preparando envio' ? 'selected' : ''}>Preparando envio</option>
+                                            <option value="Enviado" ${order.shippingStatus === 'Enviado' ? 'selected' : ''}>Enviado</option>
+                                            <option value="Entregue" ${order.shippingStatus === 'Entregue' ? 'selected' : ''}>Entregue</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-zinc-500 mb-1">Código de Rastreio</label>
+                                        <div class="flex gap-1.5">
+                                            <input type="text" id="tracking_${order.id}" value="${order.trackingCode || ''}" placeholder="Ex: BR123456789NV"
+                                                   class="w-full border border-zinc-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-novah-black">
+                                            <button type="button" onclick="saveOrderTracking('${order.id}')"
+                                                    class="px-3 py-2 bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold rounded-xl shrink-0">
+                                                Salvar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateOrderPaymentStatus(orderId, newStatus) {
+            const order = adminState.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.paymentStatus = newStatus;
+            persistAdminState();
+            renderAdminSection();
+            showToast(`Status de pagamento do pedido #${orderId} atualizado.`, 'success');
+        }
+
+        function updateOrderShippingStatus(orderId, newShipping) {
+            const order = adminState.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.shippingStatus = newShipping;
+            persistAdminState();
+            showToast(`Envio do pedido #${orderId}: ${newShipping}.`, 'info');
+        }
+
+        function saveOrderTracking(orderId) {
+            const order = adminState.orders.find(o => o.id === orderId);
+            const input = document.getElementById(`tracking_${orderId}`);
+            if (!order || !input) return;
+            order.trackingCode = input.value.trim().toUpperCase();
+            order.shippingStatus = order.trackingCode ? 'Enviado' : order.shippingStatus;
+            persistAdminState();
+            renderAdminSection();
+            showToast(`Rastreio salvo para o pedido #${orderId}.`, 'success');
+        }
+
+        function openOrderDetailModal(orderId) {
+            const order = adminState.orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            document.getElementById('orderModalTitle').textContent = `Pedido #${order.id}`;
+            document.getElementById('orderModalSubtitle').textContent = `Mercado Pago ID: ${order.mpPaymentId} • ${order.date}`;
+            document.getElementById('orderModalBody').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-zinc-50 p-4 rounded-2xl border border-zinc-200/70 text-xs">
+                    <div>
+                        <span class="text-zinc-400 block">Cliente</span>
+                        <strong class="text-zinc-900">${order.customer}</strong>
+                        <span class="block text-zinc-500">${order.email}</span>
+                    </div>
+                    <div>
+                        <span class="text-zinc-400 block">Pagamento</span>
+                        <strong class="text-zinc-900">${order.method}</strong>
+                        <div class="mt-1">${renderPaymentStatusBadge(order.paymentStatus)}</div>
+                    </div>
+                    <div class="sm:col-span-2 pt-2 border-t border-zinc-200/70">
+                        <span class="text-zinc-400 block">Endereço de Entrega</span>
+                        <strong class="text-zinc-800">${order.address}</strong>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-zinc-500">Itens do Pedido</h4>
+                    ${(order.items || []).map(item => `
+                        <div class="flex items-center justify-between p-3 rounded-xl border border-zinc-200/80">
+                            <div>
+                                <p class="font-bold text-zinc-900 text-xs sm:text-sm">${item.name}</p>
+                                <p class="text-[11px] text-zinc-500">Qtd: ${item.qty} • ${item.variant || ''}</p>
+                            </div>
+                            <span class="font-bold text-zinc-900 text-xs sm:text-sm">${formatBRL(item.price * item.qty)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-zinc-200 font-display font-extrabold text-base text-zinc-900">
+                    <span>Total do Pedido</span>
+                    <span>${formatBRL(order.total)}</span>
+                </div>
+            `;
+
+            const modal = document.getElementById('orderDetailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeOrderDetailModal() {
+            const modal = document.getElementById('orderDetailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * =====================================================================
+         * 6. SEÇÃO 4: CUPONS & FRETE
+         * =====================================================================
+         */
+        function renderPromotionsSection() {
+            return `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
+                    <!-- Cupons -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 space-y-5">
+                        <div>
+                            <h2 class="font-display font-bold text-lg text-zinc-900">Cupons de Desconto</h2>
+                            <p class="text-xs text-zinc-500">Crie ou ative/desative cupons promocionais da NOVAH Store.</p>
+                        </div>
+
+                        <form onsubmit="addNewCoupon(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-zinc-50 p-3.5 rounded-2xl border border-zinc-200/70">
+                            <input type="text" id="newCouponCode" required placeholder="CÓDIGO (EX: VIP20)"
+                                   class="sm:col-span-5 border border-zinc-200 bg-white rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:border-novah-black">
+                            <input type="number" id="newCouponDiscount" required min="1" max="90" placeholder="% OFF"
+                                   class="sm:col-span-3 border border-zinc-200 bg-white rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-novah-black">
+                            <input type="number" id="newCouponMin" min="0" step="10" placeholder="Mín. R$"
+                                   class="sm:col-span-2 border border-zinc-200 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-novah-black">
+                            <button type="submit" class="sm:col-span-2 py-2 px-3 bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold rounded-xl">
+                                Criar
+                            </button>
+                        </form>
+
+                        <div class="space-y-2.5">
+                            ${adminState.coupons.map((c, idx) => `
+                                <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-zinc-200/80">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-mono font-extrabold text-sm text-zinc-900">${c.code}</span>
+                                            <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">${c.discountPercent}% OFF</span>
+                                        </div>
+                                        <p class="text-[11px] text-zinc-500 mt-0.5">
+                                            ${c.minOrder > 0 ? `Pedido mínimo: ${formatBRL(c.minOrder)}` : 'Sem valor mínimo'}
+                                        </p>
+                                    </div>
+
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" onclick="toggleCouponActive(${idx})"
+                                                class="px-3 py-1.5 rounded-xl text-xs font-bold ${c.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-zinc-100 text-zinc-500'}">
+                                            ${c.active ? 'Ativo' : 'Inativo'}
+                                        </button>
+                                        <button type="button" onclick="removeCouponItem(${idx})" class="p-1.5 text-zinc-400 hover:text-rose-600">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Regras de Frete -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 space-y-4">
+                        <div>
+                            <h2 class="font-display font-bold text-lg text-zinc-900">Regras de Frete</h2>
+                            <p class="text-xs text-zinc-500">Defina a tarifa padrão e a faixa de frete grátis.</p>
+                        </div>
+
+                        <form onsubmit="saveShippingConfig(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1.5">Frete Fixo Padrão (R$)</label>
+                                <input type="number" id="shippingFlatRate" required min="0" step="0.10" value="${adminState.shipping.flatRate}"
+                                       class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-novah-black">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1.5">Frete Grátis a partir de (R$)</label>
+                                <input type="number" id="shippingFreeMin" required min="0" step="1" value="${adminState.shipping.freeShippingMin}"
+                                       class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-novah-black">
+                            </div>
+
+                            <button type="submit" class="w-full py-3 bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold rounded-xl transition-colors">
+                                Salvar Regras de Frete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addNewCoupon(event) {
+            event.preventDefault();
+            const code = document.getElementById('newCouponCode').value.trim().toUpperCase();
+            const discountPercent = Math.min(90, Math.max(1, Number(document.getElementById('newCouponDiscount').value) || 10));
+            const minOrder = Math.max(0, Number(document.getElementById('newCouponMin').value) || 0);
+
+            if (!code) return;
+            adminState.coupons.unshift({ code, discountPercent, minOrder, active: true });
+            persistAdminState();
+            renderAdminSection();
+            showToast(`Cupom ${code} criado!`, 'success');
+        }
+
+        function toggleCouponActive(index) {
+            if (!adminState.coupons[index]) return;
+            adminState.coupons[index].active = !adminState.coupons[index].active;
+            persistAdminState();
+            renderAdminSection();
+        }
+
+        function removeCouponItem(index) {
+            adminState.coupons.splice(index, 1);
+            persistAdminState();
+            renderAdminSection();
+            showToast('Cupom removido.', 'info');
+        }
+
+        function saveShippingConfig(event) {
+            event.preventDefault();
+            adminState.shipping.flatRate = Math.max(0, Number(document.getElementById('shippingFlatRate').value) || 0);
+            adminState.shipping.freeShippingMin = Math.max(0, Number(document.getElementById('shippingFreeMin').value) || 0);
+            persistAdminState();
+            showToast('Regras de frete salvas!', 'success');
+        }
+
+        /**
+         * =====================================================================
+         * 7. SEÇÃO 5: CONFIGURAÇÕES DA LOJA & API + JSON SEGURO
+         * =====================================================================
+         */
+        function renderSettingsSection() {
+            const cfg = adminState.apiConfig;
+
+            return `
+                <div class="space-y-6 animate-fade-in">
+                    <form onsubmit="saveApiSettings(event)" class="bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+                            <div>
+                                <h2 class="font-display font-bold text-lg text-zinc-900">Integração Mercado Pago & Backend</h2>
+                                <p class="text-xs text-zinc-500">
+                                    Mantenha o Access Token secreto no servidor/backend; aqui ficam os campos de referência da integração.
+                                </p>
+                            </div>
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-zinc-700 cursor-pointer">
+                                <input type="checkbox" id="cfgSandbox" ${cfg.sandboxMode ? 'checked' : ''} class="w-4 h-4 rounded accent-[#009EE3]">
+                                <span>Modo Teste / Sandbox</span>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1.5">Mercado Pago Public Key</label>
+                                <input type="text" id="cfgMpPublicKey" value="${cfg.mpPublicKey || ''}"
+                                       class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none focus:border-novah-black">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1.5">Access Token (Backend / Referência)</label>
+                                <input type="text" id="cfgMpAccessToken" value="${cfg.mpAccessTokenMasked || ''}"
+                                       class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none focus:border-novah-black">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1.5">URL de Webhook do Mercado Pago</label>
+                                <input type="url" id="cfgMpWebhook" value="${cfg.mpWebhookUrl || ''}"
+                                       class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none focus:border-novah-black">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1.5">Endpoint da API do Banco de Dados</label>
+                                <input type="url" id="cfgDbUrl" value="${cfg.dbApiUrl || ''}"
+                                       class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none focus:border-novah-black">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-zinc-700 mb-1.5">URL Base do Storage de Fotos e Vídeos</label>
+                                <input type="url" id="cfgStorageUrl" value="${cfg.storageBucketUrl || ''}"
+                                       class="w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none focus:border-novah-black">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" class="px-6 py-3 bg-[#009EE3] hover:bg-[#007EB5] text-white text-xs font-bold rounded-xl transition-colors">
+                                Salvar Configurações da API
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Exportar / Importar JSON Seguro para Mídias Grandes -->
+                    <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-zinc-900">Exportar & Importar Dados (JSON)</h3>
+                                <p class="text-xs text-zinc-500">
+                                    Gera ou carrega produtos, cupons, frete e configurações sanitizando URLs temporárias (<code>blob:</code>/<code>data:</code>) para evitar JSON gigante.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="exportAdminJsonFile()" class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar JSON
+                                </button>
+                                <button type="button" onclick="copySanitizedJson()" class="px-4 py-2 bg-novah-black hover:bg-zinc-800 text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar JSON
+                                </button>
+                            </div>
+                        </div>
+
+                        <textarea id="adminJsonArea" rows="8"
+                                  class="w-full border border-zinc-200 bg-zinc-50 rounded-2xl p-3.5 text-[11px] font-mono text-zinc-700 focus:outline-none focus:border-novah-black">${buildSanitizedJsonString()}</textarea>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="importJsonFromTextarea()" class="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold rounded-xl">
+                                Aplicar JSON da Caixa de Texto
+                            </button>
+                            <button type="button" onclick="restoreDefaultAdminData()" class="px-4 py-2.5 border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold rounded-xl">
+                                Restaurar Dados Padrão
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveApiSettings(event) {
+            event.preventDefault();
+            adminState.apiConfig = {
+                mpPublicKey: document.getElementById('cfgMpPublicKey').value.trim(),
+                mpAccessTokenMasked: document.getElementById('cfgMpAccessToken').value.trim(),
+                mpWebhookUrl: document.getElementById('cfgMpWebhook').value.trim(),
+                dbApiUrl: document.getElementById('cfgDbUrl').value.trim(),
+                storageBucketUrl: document.getElementById('cfgStorageUrl').value.trim(),
+                sandboxMode: document.getElementById('cfgSandbox').checked
+            };
+            persistAdminState();
+            showToast('Configurações da loja e API salvas!', 'success');
+        }
+
+        function buildSanitizedJsonObject() {
+            const safeProducts = adminState.products.map(p => {
+                const ordered = sortMediaVideosFirst(p.media || []);
+                const cleanMedia = ordered.map(m => {
+                    if (isEphemeralMediaUrl(m.url)) {
+                        return {
+                            type: m.type,
+                            url: `${adminState.apiConfig.storageBucketUrl || 'https://storage.novahstore.com.br/produtos'}/${m.fileName || (m.type === 'video' ? 'video-produto.mp4' : 'foto-produto.jpg')}`,
+                            note: 'Substituir pela URL definitiva do seu bucket/storage após upload no backend'
+                        };
+                    }
+                    return { type: m.type, url: m.url, ...(m.poster ? { poster: m.poster } : {}) };
+                });
+
+                const firstCleanPhoto = cleanMedia.find(m => m.type === 'image')?.url
+                    || (isEphemeralMediaUrl(p.image) ? 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80' : p.image);
+
+                return {
+                    ...p,
+                    media: sortMediaVideosFirst(cleanMedia),
+                    image: firstCleanPhoto
+                };
+            });
+
+            return {
+                store: 'NOVAH Store',
+                exportedAt: new Date().toISOString(),
+                products: safeProducts,
+                coupons: adminState.coupons,
+                shipping: adminState.shipping,
+                apiConfig: adminState.apiConfig
+            };
+        }
+
+        function buildSanitizedJsonString() {
+            return JSON.stringify(buildSanitizedJsonObject(), null, 2);
+        }
+
+        function copySanitizedJson() {
+            const area = document.getElementById('adminJsonArea');
+            const text = buildSanitizedJsonString();
+            if (area) area.value = text;
+
+            if (area) {
+                area.select();
+                document.execCommand('copy');
+            }
+            showToast('JSON copiado para a área de transferência!', 'success');
+        }
+
+        function exportAdminJsonFile() {
+            const jsonStr = buildSanitizedJsonString();
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'novah-store-catalogo-config.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Arquivo JSON exportado!', 'success');
+        }
+
+        function importJsonFromTextarea() {
+            const area = document.getElementById('adminJsonArea');
+            if (!area) return;
+
+            try {
+                const parsed = JSON.parse(area.value);
+                if (Array.isArray(parsed.products) && parsed.products.length > 0) {
+                    adminState.products = parsed.products.map(normalizeProductMedia);
+                }
+                if (Array.isArray(parsed.coupons)) {
+                    adminState.coupons = parsed.coupons;
+                }
+                if (parsed.shipping) {
+                    adminState.shipping = { ...adminState.shipping, ...parsed.shipping };
+                }
+                if (parsed.apiConfig) {
+                    adminState.apiConfig = { ...adminState.apiConfig, ...parsed.apiConfig };
+                }
+                persistAdminState();
+                renderAdminSection();
+                showToast('JSON importado com sucesso!', 'success');
+            } catch (e) {
+                showToast('JSON inválido. Verifique a sintaxe antes de importar.', 'error');
+            }
+        }
+
+        function restoreDefaultAdminData() {
+            localStorage.removeItem(ADMIN_STORAGE_KEY);
+            adminState.products = DEFAULT_PRODUCTS.map(normalizeProductMedia);
+            adminState.orders = [...DEFAULT_ORDERS];
+            adminState.coupons = [...DEFAULT_COUPONS];
+            adminState.shipping = { freeShippingMin: 299.00, flatRate: 24.90 };
+            renderAdminSection();
+            showToast('Dados padrão da NOVAH Store restaurados.', 'info');
+        }
+
+        /**
+         * =====================================================================
+         * 8. NOTIFICAÇÕES TOAST & INICIALIZAÇÃO
+         * =====================================================================
+         */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('adminToastContainer');
+            const toast = document.createElement('div');
+            const palette = {
+                success: 'bg-novah-black text-white',
+                info: 'bg-zinc-800 text-white',
+                error: 'bg-rose-600 text-white'
+            };
+
+            toast.className = `${palette[type] || palette.success} px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAdminState();
+            setAdminSection('overview');
+        });
+    </script>
+</body>
+</html>
