@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVAH Store | Minimal & Modern Lifestyle</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- SDK Oficial Mercado Pago (Pronto para descomentar e usar em produção) -->
+    <!-- <script src="https://sdk.mercadopago.com/js/v2"></script> -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        novah: {
+                            black: '#0A0A0B',
+                            dark: '#141416',
+                            gray: '#F4F4F5',
+                            border: '#E4E4E7',
+                            accent: '#18181B',
+                            mp: '#009EE3', // Azul oficial Mercado Pago
+                            mpDark: '#007EB5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ajustes sutis de rolagem e cartões 3D */
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Animações suaves */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.35s ease-out forwards; }
+
+        /* Cartão de Crédito Virtual */
+        .credit-card-bg {
+            background: linear-gradient(135deg, #18181B 0%, #27272A 50%, #09090B 100%);
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-novah-black font-sans antialiased selection:bg-novah-black selection:text-white flex flex-col min-h-screen">
+
+    <!-- BARRA DE ANÚNCIOS SUPERIOR -->
+    <div class="bg-novah-black text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+        FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299 • USE O CUPOM <span class="underline font-bold text-amber-300">NOVAH10</span> PARA 10% OFF
+    </div>
+
+    <!-- HEADER & NAVEGAÇÃO -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-novah-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Botão Menu Mobile -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 -ml-2 text-zinc-700 hover:text-black rounded-lg" aria-label="Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Logo NOVAH Store -->
+                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 bg-novah-black text-white rounded-lg flex items-center justify-center font-display font-extrabold text-lg tracking-tighter group-hover:scale-105 transition-transform">
+                        N
+                    </div>
+                    <span class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-novah-black">
+                        NOVAH<span class="font-light text-zinc-400">Store</span>
+                    </span>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-600">
+                    <button onclick="navigateTo('home')" class="nav-link hover:text-black transition-colors py-2" data-page="home">Início</button>
+                    <button onclick="navigateTo('catalog')" class="nav-link hover:text-black transition-colors py-2" data-page="catalog">Catálogo</button>
+                    <button onclick="navigateTo('catalog', { filterNew: true })" class="nav-link hover:text-black transition-colors py-2 flex items-center gap-1.5">
+                        Lançamentos
+                        <span class="bg-black text-white text-[10px] px-1.5 py-0.5 rounded-full font-semibold">NEW</span>
+                    </button>
+                    <button onclick="navigateTo('about')" class="nav-link hover:text-black transition-colors py-2" data-page="about">Sobre</button>
+                </nav>
+
+                <!-- Busca + Carrinho -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- Barra de Busca Desktop -->
+                    <div class="hidden sm:flex items-center bg-zinc-100 rounded-full px-3.5 py-2 border border-transparent focus-within:border-zinc-300 focus-within:bg-white transition-all w-48 lg:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 mr-2 shrink-0"></i>
+                        <input type="text" id="desktopSearchInput" oninput="handleSearch(this.value)" placeholder="Buscar produtos..." class="bg-transparent text-sm w-full focus:outline-none text-zinc-800 placeholder-zinc-400">
+                    </div>
+
+                    <!-- Botão Busca Mobile -->
+                    <button onclick="toggleMobileSearch()" class="sm:hidden p-2 text-zinc-700 hover:bg-zinc-100 rounded-full">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Botão Carrinho -->
+                    <button onclick="toggleCartDrawer(true)" class="relative p-2.5 text-zinc-800 hover:bg-zinc-100 rounded-full transition-colors" aria-label="Carrinho">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="headerCartBadge" class="absolute -top-0.5 -right-0.5 bg-novah-black text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm transition-transform">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Busca Mobile Expansível -->
+            <div id="mobileSearchBar" class="hidden sm:hidden pb-3">
+                <div class="flex items-center bg-zinc-100 rounded-xl px-3.5 py-2.5">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-400 mr-2"></i>
+                    <input type="text" id="mobileSearchInput" oninput="handleSearch(this.value)" placeholder="O que você procura na NOVAH?" class="bg-transparent text-sm w-full focus:outline-none">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU LATERAL MOBILE -->
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-xs" onclick="toggleMobileMenu()"></div>
+    <aside id="mobileMenuDrawer" class="fixed top-0 left-0 bottom-0 w-72 bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6 shadow-2xl">
+        <div>
+            <div class="flex items-center justify-between pb-6 border-b border-zinc-100">
+                <span class="font-display font-extrabold text-xl">NOVAH<span class="font-light text-zinc-400">Store</span></span>
+                <button onclick="toggleMobileMenu()" class="p-2 text-zinc-500 hover:text-black rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-4 mt-6 text-base font-medium">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                    Início <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
+                </button>
+                <button onclick="navigateTo('catalog'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                    Catálogo Completo <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
+                </button>
+                <button onclick="navigateTo('catalog', { filterNew: true }); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                    Lançamentos <span class="bg-black text-white text-xs px-2 py-0.5 rounded-full">Novo</span>
+                </button>
+                <button onclick="navigateTo('cart'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                    Meu Carrinho <i data-lucide="shopping-bag" class="w-4 h-4 text-zinc-400"></i>
+                </button>
+                <button onclick="navigateTo('about'); toggleMobileMenu()" class="text-left py-2 hover:text-zinc-500 flex items-center justify-between">
+                    Sobre a Marca <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
+                </button>
+            </nav>
+        </div>
+        <div class="pt-6 border-t border-zinc-100 text-xs text-zinc-400">
+            <p class="font-semibold text-zinc-700 mb-1">Pagamento 100% Seguro</p>
+            <p>Processado via Mercado Pago com proteção ao comprador.</p>
+        </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DINÂMICA (SPA CONTAINER) -->
+    <main id="appContainer" class="flex-grow">
+        <!-- O conteúdo das páginas (Home, Catálogo, Produto, Carrinho, Checkout, Sucesso) será renderizado aqui -->
+    </main>
+
+    <!-- CARRINHO LATERAL (SLIDE-OVER DRAWER) -->
+    <div id="cartDrawerOverlay" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-xs transition-opacity" onclick="toggleCartDrawer(false)"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+        <!-- Header Drawer -->
+        <div class="px-6 py-5 border-b border-zinc-100 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <h2 class="font-display font-bold text-lg">Sua Sacola</h2>
+                <span id="drawerItemCount" class="text-xs bg-zinc-100 text-zinc-700 font-semibold px-2.5 py-0.5 rounded-full">0 itens</span>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 text-zinc-400 hover:text-black rounded-lg transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Barra de Progresso Frete Grátis -->
+        <div id="freeShippingBar" class="bg-zinc-50 px-6 py-3 border-b border-zinc-100 text-xs">
+            <!-- Dinâmico via JS -->
+        </div>
+
+        <!-- Lista de Itens do Drawer -->
+        <div id="cartDrawerItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dinâmico via JS -->
+        </div>
+
+        <!-- Footer Drawer -->
+        <div id="cartDrawerFooter" class="p-6 border-t border-zinc-100 bg-zinc-50/70 space-y-4">
+            <!-- Dinâmico via JS -->
+        </div>
+    </aside>
+
+    <!-- MODAL DE DETALHES DO PRODUTO -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative animate-fade-in my-8">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 hover:bg-black hover:text-white rounded-full flex items-center justify-center shadow-md transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Conteúdo injetado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SISTEMA DE NOTIFICAÇÕES (TOAST) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- FOOTER GLOBAL -->
+    <footer class="bg-novah-black text-zinc-400 border-t border-zinc-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 text-white">
+                        <div class="w-7 h-7 bg-white text-black rounded-md flex items-center justify-center font-display font-extrabold">N</div>
+                        <span class="font-display font-bold text-xl tracking-tight">NOVAH<span class="font-light text-zinc-400">Store</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-zinc-400">
+                        Design essencial, qualidade atemporal e tecnologia integrada para o seu dia a dia.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs bg-zinc-900 border border-zinc-800 text-zinc-300 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-[#009EE3]"></i>
+                            Checkout Mercado Pago
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Início</button></li>
+                        <li><button onclick="navigateTo('catalog')" class="hover:text-white transition-colors">Catálogo Completo</button></li>
+                        <li><button onclick="navigateTo('catalog', { category: 'Moda' })" class="hover:text-white transition-colors">Vestuário & Moda</button></li>
+                        <li><button onclick="navigateTo('catalog', { category: 'Tech' })" class="hover:text-white transition-colors">Tech & Lifestyle</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Ajuda & Suporte</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('about')" class="hover:text-white transition-colors">Sobre a NOVAH</button></li>
+                        <li><button onclick="showToast('Política de troca: 30 dias grátis!', 'info')" class="hover:text-white transition-colors">Trocas e Devoluções</button></li>
+                        <li><button onclick="showToast('Envios em até 24h úteis para todo Brasil.', 'info')" class="hover:text-white transition-colors">Prazos de Entrega</button></li>
+                        <li><button onclick="navigateTo('cart')" class="hover:text-white transition-colors">Minha Sacola</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Formas de Pagamento</h4>
+                    <p class="text-xs text-zinc-400 mb-3">Aprovação imediata e parcelamento em até 12x com segurança Mercado Pago.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded text-xs font-medium text-emerald-400">PIX Instantâneo</span>
+                        <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded text-xs font-medium text-zinc-200">Visa / Master</span>
+                        <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded text-xs font-medium text-zinc-200">Elo / Amex</span>
+                        <span class="px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded text-xs font-medium text-zinc-200">Boleto</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-zinc-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-4">
+                <p>© 2026 NOVAH Store. Todos os direitos reservados.</p>
+                <p>Ambiente preparado para integração API Mercado Pago & Banco de Dados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: ARQUITETURA DA LOJA, ESTADO E PONTOS DE INTEGRAÇÃO API    -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ============================================================================
+         * 1. CONFIGURAÇÃO CENTRAL PARA INTEGRAÇÃO COM MERCADO PAGO E BACKEND (DB)
+         * ============================================================================
+         * Substitua os valores abaixo quando conectar seu servidor (Node, PHP, Python, etc.)
+         */
+        const NOVAH_CONFIG = {
+            storeName: 'NOVAH Store',
+            currency: 'BRL',
+            freeShippingThreshold: 299.00,
+            defaultShippingCost: 24.90,
+            coupons: {
+                'NOVAH10': 0.10, // 10% de desconto
+                'BEMVINDO15': 0.15 // 15% de desconto
+            },
+            // Chaves e Endpoints para Produção
+            mercadoPago: {
+                publicKey: 'TEST-00000000-0000-0000-0000-000000000000', // Sua Public Key do Mercado Pago
+                checkoutPreferenceEndpoint: '/api/mercadopago/create-preference', // Para Checkout Pro
+                transparentPaymentEndpoint: '/api/mercadopago/process-payment',   // Para Checkout Transparente (PIX/Cartão/Boleto)
+                webhookNotificationUrl: 'https://sualoja.com.br/api/webhooks/mercadopago'
+            },
+            databaseApi: {
+                productsEndpoint: '/api/products',
+                ordersEndpoint: '/api/orders'
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 2. CATÁLOGO DE PRODUTOS (MOCK ESTRUTURADO COMO RETORNO DE BANCO DE DADOS)
+         * ============================================================================
+         */
+        const INITIAL_PRODUCTS = [
+            {
+                id: 'prod_01',
+                name: 'Jaqueta Corta-Vento Minimalist Noir',
+                category: 'Moda',
+                price: 349.90,
+                oldPrice: 429.90,
+                isNew: true,
+                featured: true,
+                rating: 4.9,
+                reviews: 128,
+                image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['P', 'M', 'G', 'GG'],
+                colors: ['Preto Fosco', 'Cinza Grafite'],
+                description: 'Tecido tecnológico repelente à água com corte estruturado contemporâneo. Ideal para composições urbanas sofisticadas.'
+            },
+            {
+                id: 'prod_02',
+                name: 'Fone Over-Ear ANC Studio Pro',
+                category: 'Tech',
+                price: 589.00,
+                oldPrice: 699.00,
+                isNew: true,
+                featured: true,
+                rating: 4.8,
+                reviews: 94,
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['Único'],
+                colors: ['Obsidian Black', 'Silver'],
+                description: 'Cancelamento ativo de ruído híbrido, bateria de 45 horas e almofadas em couro proteico ultra macio.'
+            },
+            {
+                id: 'prod_03',
+                name: 'Relógio Cronógrafo Chrono Carbon',
+                category: 'Acessórios',
+                price: 459.90,
+                oldPrice: null,
+                isNew: false,
+                featured: true,
+                rating: 4.9,
+                reviews: 210,
+                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['40mm', '44mm'],
+                colors: ['Preto / Couro', 'Aço Escovado'],
+                description: 'Caixa em aço inoxidável 316L, vidro de safira resistente a riscos e resistência à água de 10 ATM.'
+            },
+            {
+                id: 'prod_04',
+                name: 'Tênis Urbano Runner Cloud White',
+                category: 'Moda',
+                price: 389.90,
+                oldPrice: 459.90,
+                isNew: true,
+                featured: true,
+                rating: 4.7,
+                reviews: 85,
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['38', '39', '40', '41', '42', '43'],
+                colors: ['Off-White', 'Areia'],
+                description: 'Design minimalista em couro legítimo com entressola de absorção de impacto para máximo conforto diário.'
+            },
+            {
+                id: 'prod_05',
+                name: 'Mochila Executiva Impermeável Nomad',
+                category: 'Acessórios',
+                price: 279.90,
+                oldPrice: 329.90,
+                isNew: false,
+                featured: false,
+                rating: 4.8,
+                reviews: 156,
+                image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['22L'],
+                colors: ['Preto', 'Verde Oliva'],
+                description: 'Compartimento acolchoado para notebook até 16", zíperes selados contra chuva e entrada USB externa.'
+            },
+            {
+                id: 'prod_06',
+                name: 'Smartwatch Series V AMOLED',
+                category: 'Tech',
+                price: 499.00,
+                oldPrice: 599.00,
+                isNew: true,
+                featured: false,
+                rating: 4.6,
+                reviews: 73,
+                image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['44mm'],
+                colors: ['Grafite', 'Titânio'],
+                description: 'Tela AMOLED sempre ativa, monitoramento completo de saúde, GPS integrado e bateria para 10 dias.'
+            },
+            {
+                id: 'prod_07',
+                name: 'Óculos de Sol Acetato Frame Tortoise',
+                category: 'Acessórios',
+                price: 219.90,
+                oldPrice: null,
+                isNew: false,
+                featured: false,
+                rating: 4.9,
+                reviews: 64,
+                image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['Único'],
+                colors: ['Tartaruga', 'Preto Clássico'],
+                description: 'Armação artesanal em acetato italiano com lentes polarizadas de proteção UV400.'
+            },
+            {
+                id: 'prod_08',
+                name: 'Camiseta Heavyweight Cotton Boxy',
+                category: 'Moda',
+                price: 139.90,
+                oldPrice: 169.90,
+                isNew: false,
+                featured: false,
+                rating: 4.8,
+                reviews: 312,
+                image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80'
+                ],
+                sizes: ['P', 'M', 'G', 'GG'],
+                colors: ['Branco Puro', 'Preto Estonado', 'Off-White'],
+                description: 'Malha 100% algodão peruano de alta gramatura (240g/m²), caimento oversized e gola canelada reforçada.'
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * 3. ESTADO GLOBAL DA APLICAÇÃO (GERENCIADO EM MEMÓRIA + LOCALSTORAGE)
+         * ============================================================================
+         */
+        let state = {
+            currentPage: 'home',
+            products: [...INITIAL_PRODUCTS],
+            cart: JSON.parse(localStorage.getItem('novah_cart')) || [],
+            coupon: JSON.parse(localStorage.getItem('novah_coupon')) || null,
+            filters: {
+                category: 'Todos',
+                search: '',
+                sortBy: 'featured',
+                maxPrice: 1000,
+                filterNew: false
+            },
+            checkout: {
+                paymentMethod: 'pix', // 'pix', 'credit_card', 'boleto'
+                installments: 1,
+                customer: {
+                    name: '',
+                    email: '',
+                    cpf: '',
+                    phone: '',
+                    cep: '',
+                    street: '',
+                    number: '',
+                    city: '',
+                    state: ''
+                }
+            },
+            lastOrder: null
+        };
+
+        // Persistência do Carrinho
+        function saveCartState() {
+            localStorage.setItem('novah_cart', JSON.stringify(state.cart));
+            localStorage.setItem('novah_coupon', JSON.stringify(state.coupon));
+            updateCartUI();
+        }
+
+        // Formatação de Moeda BRL
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        /**
+         * ============================================================================
+         * 4. CAMADA DE INTEGRAÇÃO BACKEND & MERCADO PAGO (PRONTA PARA PRODUÇÃO)
+         * ============================================================================
+         */
+        
+        // Exemplo 1: Buscar produtos do seu Banco de Dados futuramente
+        async function fetchProductsFromDB() {
+            try {
+                /* DESCOMENTE QUANDO CONECTAR SEU BANCO DE DADOS:
+                const response = await fetch(NOVAH_CONFIG.databaseApi.productsEndpoint);
+                if (!response.ok) throw new Error('Erro ao carregar produtos');
+                const data = await response.json();
+                state.products = data;
+                renderCurrentPage();
+                */
+                console.log('[DB Ready] Usando catálogo local. Endpoint configurado:', NOVAH_CONFIG.databaseApi.productsEndpoint);
+            } catch (error) {
+                console.error('Erro na integração DB:', error);
+            }
+        }
+
+        // Exemplo 2: Processar Pagamento Transparente via Backend + API Mercado Pago
+        async function processTransparentPayment(orderPayload) {
+            console.log('=== PAYLOAD PRONTO PARA API MERCADO PAGO ===', orderPayload);
+
+            /* =========================================================================
+               COMO INTEGRAR COM SEU BACKEND REAL (NODE.JS / PHP / PYTHON):
+               1. No frontend, use o SDK do Mercado Pago (mp.fields.createCardToken) para
+                  gerar o `token` seguro do cartão de crédito.
+               2. Envie o `orderPayload` abaixo via POST para seu servidor.
+               3. No servidor, use o SDK oficial do Mercado Pago (`mercadopago.payment.create`)
+                  com seu ACCESS_TOKEN privado para gerar o QR Code PIX real, autorizar o
+                  cartão ou emitir o Boleto, e salve o pedido no seu Banco de Dados.
+               =========================================================================
+
+            const response = await fetch(NOVAH_CONFIG.mercadoPago.transparentPaymentEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderPayload)
+            });
+            return await response.json();
+            */
+
+            // Simulação realista de latência de rede (1.6 segundos)
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({
+                        status: orderPayload.payment_method_id === 'pix' ? 'pending' : 'approved',
+                        status_detail: orderPayload.payment_method_id === 'pix' ? 'pending_waiting_transfer' : 'accredited',
+                        id: Math.floor(1000000000 + Math.random() * 9000000000),
+                        order_number: 'NVH-' + Math.floor(100000 + Math.random() * 900000),
+                        point_of_interaction: {
+                            transaction_data: {
+                                qr_code: '00020126580014BR.GOV.BCB.PIX0136novahstore-pagamentos-mp-20265204000053039865802BR5911NOVAH STORE6009SAO PAULO62070503***6304E2A1'
+                            }
+                        }
+                    });
+                }, 1600);
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 5. NAVEGAÇÃO SPA (SINGLE PAGE APPLICATION)
+         * ============================================================================
+         */
+        function navigateTo(page, options = {}) {
+            state.currentPage = page;
+
+            if (options.category) state.filters.category = options.category;
+            if (options.filterNew !== undefined) state.filters.filterNew = options.filterNew;
+            if (page === 'catalog' && !options.category && options.filterNew === undefined && !options.keepFilters) {
+                state.filters.category = 'Todos';
+                state.filters.filterNew = false;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderCurrentPage();
+            updateActiveNavLinks();
+        }
+
+        function updateActiveNavLinks() {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.page === state.currentPage) {
+                    btn.classList.add('text-black', 'font-semibold');
+                } else {
+                    btn.classList.remove('text-black', 'font-semibold');
+                }
+            });
+        }
+
+        function renderCurrentPage() {
+            const container = document.getElementById('appContainer');
+            switch (state.currentPage) {
+                case 'home':
+                    container.innerHTML = renderHomePage();
+                    break;
+                case 'catalog':
+                    container.innerHTML = renderCatalogPage();
+                    break;
+                case 'cart':
+                    container.innerHTML = renderCartPage();
+                    break;
+                case 'checkout':
+                    if (state.cart.length === 0) {
+                        showToast('Sua sacola está vazia!', 'info');
+                        navigateTo('catalog');
+                        return;
+                    }
+                    container.innerHTML = renderCheckoutPage();
+                    break;
+                case 'order-success':
+                    container.innerHTML = renderOrderSuccessPage();
+                    break;
+                case 'about':
+                    container.innerHTML = renderAboutPage();
+                    break;
+                default:
+                    container.innerHTML = renderHomePage();
+            }
+            lucide.createIcons();
+        }
+
+        /**
+         * ============================================================================
+         * 6. CÁLCULOS E MANIPULAÇÃO DO CARRINHO
+         * ============================================================================
+         */
+        function getCartTotals() {
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discountRate = state.coupon ? (NOVAH_CONFIG.coupons[state.coupon] || 0) : 0;
+            const discountAmount = subtotal * discountRate;
+            const subtotalAfterDiscount = subtotal - discountAmount;
+            const shipping = subtotal === 0 ? 0 : (subtotalAfterDiscount >= NOVAH_CONFIG.freeShippingThreshold ? 0 : NOVAH_CONFIG.defaultShippingCost);
+            const total = subtotalAfterDiscount + shipping;
+            const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            return { subtotal, discountAmount, shipping, total, totalItems };
+        }
+
+        function addToCart(productId, size = null, color = null, qty = 1) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            const selectedSize = size || product.sizes[0];
+            const selectedColor = color || product.colors[0];
+            const variantKey = `${productId}_${selectedSize}_${selectedColor}`;
+
+            const existingIndex = state.cart.findIndex(item => item.variantKey === variantKey);
+
+            if (existingIndex > -1) {
+                state.cart[existingIndex].quantity += qty;
+            } else {
+                state.cart.push({
+                    variantKey,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: selectedSize,
+                    color: selectedColor,
+                    quantity: qty
+                });
+            }
+
+            saveCartState();
+            showToast(`"${product.name}" adicionado à sacola!`, 'success');
+            toggleCartDrawer(true);
+        }
+
+        function updateItemQuantity(variantKey, delta) {
+            const index = state.cart.findIndex(item => item.variantKey === variantKey);
+            if (index === -1) return;
+
+            const newQty = state.cart[index].quantity + delta;
+            if (newQty <= 0) {
+                removeFromCart(variantKey);
+            } else {
+                state.cart[index].quantity = newQty;
+                saveCartState();
+                if (state.currentPage === 'cart' || state.currentPage === 'checkout') {
+                    renderCurrentPage();
+                }
+            }
+        }
+
+        function removeFromCart(variantKey) {
+            state.cart = state.cart.filter(item => item.variantKey !== variantKey);
+            saveCartState();
+            showToast('Item removido da sacola.', 'info');
+            if (state.currentPage === 'cart' || state.currentPage === 'checkout') {
+                renderCurrentPage();
+            }
+        }
+
+        function clearCart() {
+            state.cart = [];
+            state.coupon = null;
+            saveCartState();
+            if (state.currentPage === 'cart') renderCurrentPage();
+        }
+
+        function applyCoupon(codeInputId) {
+            const input = document.getElementById(codeInputId);
+            if (!input) return;
+            const code = input.value.trim().toUpperCase();
+
+            if (!code) {
+                showToast('Digite um código de cupom.', 'info');
+                return;
+            }
+
+            if (NOVAH_CONFIG.coupons[code]) {
+                state.coupon = code;
+                saveCartState();
+                showToast(`Cupom ${code} aplicado (${NOVAH_CONFIG.coupons[code] * 100}% OFF)!`, 'success');
+                if (state.currentPage === 'cart' || state.currentPage === 'checkout') renderCurrentPage();
+            } else {
+                showToast('Cupom inválido. Tente NOVAH10', 'error');
+            }
+        }
+
+        function removeCoupon() {
+            state.coupon = null;
+            saveCartState();
+            if (state.currentPage === 'cart' || state.currentPage === 'checkout') renderCurrentPage();
+        }
+
+        // Atualiza Badge do Header e Conteúdo do Drawer Lateral
+        function updateCartUI() {
+            const { subtotal, discountAmount, shipping, total, totalItems } = getCartTotals();
+
+            // Badge Header
+            const badge = document.getElementById('headerCartBadge');
+            badge.textContent = totalItems;
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+
+            // Drawer Count
+            document.getElementById('drawerItemCount').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+
+            // Barra Frete Grátis
+            const freeShippingBar = document.getElementById('freeShippingBar');
+            const remaining = Math.max(0, NOVAH_CONFIG.freeShippingThreshold - (subtotal - discountAmount));
+            const progress = Math.min(100, ((subtotal - discountAmount) / NOVAH_CONFIG.freeShippingThreshold) * 100);
+
+            if (remaining === 0 && subtotal > 0) {
+                freeShippingBar.innerHTML = `
+                    <div class="flex items-center gap-2 text-emerald-700 font-medium mb-1.5">
+                        <i data-lucide="truck" class="w-4 h-4"></i>
+                        <span>Parabéns! Você ganhou <strong>Frete Grátis</strong>!</span>
+                    </div>
+                    <div class="w-full bg-emerald-200 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-emerald-600 h-full w-full transition-all duration-500"></div>
+                    </div>
+                `;
+            } else {
+                freeShippingBar.innerHTML = `
+                    <div class="flex items-center justify-between text-zinc-600 mb-1.5">
+                        <span>Faltam <strong>${formatBRL(remaining)}</strong> para Frete Grátis</span>
+                        <span class="font-semibold">${Math.round(progress)}%</span>
+                    </div>
+                    <div class="w-full bg-zinc-200 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-novah-black h-full transition-all duration-500" style="width: ${progress}%"></div>
+                    </div>
+                `;
+            }
+
+            // Itens do Drawer
+            const drawerItems = document.getElementById('cartDrawerItems');
+            const drawerFooter = document.getElementById('cartDrawerFooter');
+
+            if (state.cart.length === 0) {
+                drawerItems.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 bg-zinc-100 rounded-full flex items-center justify-center mb-4 text-zinc-400">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-zinc-900 text-lg">Sua sacola está vazia</h3>
+                        <p class="text-sm text-zinc-500 mt-1 max-w-xs">Explore nossa coleção minimalista e adicione seus produtos favoritos.</p>
+                        <button onclick="toggleCartDrawer(false); navigateTo('catalog')" class="mt-6 px-6 py-3 bg-novah-black text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition-colors">
+                            Explorar Catálogo
+                        </button>
+                    </div>
+                `;
+                drawerFooter.innerHTML = '';
+            } else {
+                drawerItems.innerHTML = state.cart.map(item => `
+                    <div class="flex gap-4 bg-white p-3 rounded-2xl border border-zinc-100 shadow-2xs">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover rounded-xl bg-zinc-100 shrink-0">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="text-sm font-semibold text-zinc-900 line-clamp-1">${item.name}</h4>
+                                    <button onclick="removeFromCart('${item.variantKey}')" class="text-zinc-400 hover:text-red-500 transition-colors p-1" title="Remover">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <p class="text-xs text-zinc-500 mt-0.5">Tam: ${item.size} • Cor: ${item.color}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="flex items-center border border-zinc-200 rounded-lg bg-zinc-50">
+                                    <button onclick="updateItemQuantity('${item.variantKey}', -1)" class="px-2.5 py-1 text-zinc-600 hover:text-black font-bold">-</button>
+                                    <span class="px-2 text-xs font-semibold">${item.quantity}</span>
+                                    <button onclick="updateItemQuantity('${item.variantKey}', 1)" class="px-2.5 py-1 text-zinc-600 hover:text-black font-bold">+</button>
+                                </div>
+                                <span class="text-sm font-bold text-zinc-900">${formatBRL(item.price * item.quantity)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                drawerFooter.innerHTML = `
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between text-zinc-500">
+                            <span>Subtotal</span>
+                            <span>${formatBRL(subtotal)}</span>
+                        </div>
+                        ${discountAmount > 0 ? `
+                        <div class="flex justify-between text-emerald-600 font-medium">
+                            <span>Desconto (${state.coupon})</span>
+                            <span>-${formatBRL(discountAmount)}</span>
+                        </div>` : ''}
+                        <div class="flex justify-between text-zinc-500">
+                            <span>Frete</span>
+                            <span>${shipping === 0 ? '<span class="text-emerald-600 font-semibold">Grátis</span>' : formatBRL(shipping)}</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-zinc-900 pt-2 border-t border-zinc-200">
+                            <span>Total</span>
+                            <span>${formatBRL(total)}</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5 pt-2">
+                        <button onclick="toggleCartDrawer(false); navigateTo('checkout')" class="w-full py-3.5 bg-novah-black hover:bg-zinc-800 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-black/10">
+                            <span>Finalizar Compra</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="toggleCartDrawer(false); navigateTo('cart')" class="w-full py-2.5 bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-700 text-xs font-semibold rounded-xl transition-colors">
+                            Ver Carrinho Completo & Cupom
+                        </button>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        /**
+         * ============================================================================
+         * 7. COMPONENTES DE UI (CARDS DE PRODUTO & MODAL)
+         * ============================================================================
+         */
+        function renderProductCard(product) {
+            const discountBadge = product.oldPrice 
+                ? `<span class="bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">-${Math.round((1 - product.price / product.oldPrice) * 100)}%</span>` 
+                : '';
+            const newBadge = product.isNew 
+                ? `<span class="bg-novah-black text-white text-[11px] font-bold px-2.5 py-1 rounded-full">NOVO</span>` 
+                : '';
+
+            return `
+                <div class="group bg-white rounded-2xl border border-zinc-100 overflow-hidden hover:shadow-xl hover:border-zinc-200 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-zinc-100 overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
+                            <img src="${product.image}" alt="${product.name}" loading="lazy"
+                                 onerror="this.src='https://placehold.co/600x750/18181b/ffffff?text=NOVAH+Store'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Badges -->
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                ${newBadge}
+                                ${discountBadge}
+                            </div>
+
+                            <!-- Botão Rápido Overlay -->
+                            <button onclick="event.stopPropagation(); openProductModal('${product.id}')" 
+                                    class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs text-novah-black text-xs font-semibold py-2.5 rounded-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 shadow-md flex items-center justify-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver Detalhes
+                            </button>
+                        </div>
+
+                        <div class="p-4">
+                            <div class="flex items-center justify-between text-xs text-zinc-400 mb-1">
+                                <span>${product.category}</span>
+                                <span class="flex items-center gap-1 text-amber-500 font-medium">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> ${product.rating}
+                                </span>
+                            </div>
+                            <h3 onclick="openProductModal('${product.id}')" class="font-display font-bold text-zinc-900 text-base leading-snug cursor-pointer hover:text-zinc-600 transition-colors line-clamp-1">
+                                ${product.name}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
+                        <div>
+                            ${product.oldPrice ? `<span class="block text-xs text-zinc-400 line-through">${formatBRL(product.oldPrice)}</span>` : ''}
+                            <span class="font-display font-extrabold text-lg text-novah-black">${formatBRL(product.price)}</span>
+                            <span class="block text-[11px] text-zinc-500">ou 12x de ${formatBRL(product.price / 12)}</span>
+                        </div>
+                        <button onclick="addToCart('${product.id}')" class="p-3 bg-novah-black hover:bg-zinc-800 text-white rounded-xl transition-colors shadow-sm" title="Adicionar ao Carrinho">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Modal de Detalhes do Produto
+        let modalSelection = { size: null, color: null, qty: 1 };
+
+        function openProductModal(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            modalSelection = {
+                size: product.sizes[0],
+                color: product.colors[0],
+                qty: 1
+            };
+
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('productModalContent');
+
+            content.innerHTML = `
+                <div class="bg-zinc-100 aspect-square md:aspect-auto h-full">
+                    <img id="modalMainImage" src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                            <span>${product.category}</span>
+                            <span>•</span>
+                            <span class="text-amber-500 flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> ${product.rating} (${product.reviews} avaliações)</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900">${product.name}</h2>
+                        
+                        <div class="mt-4 flex items-baseline gap-3">
+                            <span class="font-display font-extrabold text-3xl text-novah-black">${formatBRL(product.price)}</span>
+                            ${product.oldPrice ? `<span class="text-base text-zinc-400 line-through">${formatBRL(product.oldPrice)}</span>` : ''}
+                        </div>
+                        <p class="text-xs text-emerald-600 font-medium mt-1">
+                            ${formatBRL(product.price * 0.95)} à vista no PIX (5% OFF) ou em até 12x no Mercado Pago
+                        </p>
+
+                        <p class="text-sm text-zinc-600 leading-relaxed mt-4">${product.description}</p>
+
+                        <!-- Seleção de Cor -->
+                        <div class="mt-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-700 block mb-2">Cor: <span id="selectedColorLabel" class="font-normal text-zinc-500">${modalSelection.color}</span></span>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.colors.map((c, idx) => `
+                                    <button onclick="selectModalOption('color', '${c}', this)" class="modal-color-btn px-3.5 py-2 text-xs font-medium rounded-xl border transition-all ${idx === 0 ? 'border-black bg-black text-white' : 'border-zinc-200 text-zinc-700 hover:border-zinc-400'}">
+                                        ${c}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Seleção de Tamanho -->
+                        <div class="mt-5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-700 block mb-2">Tamanho: <span id="selectedSizeLabel" class="font-normal text-zinc-500">${modalSelection.size}</span></span>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.sizes.map((s, idx) => `
+                                    <button onclick="selectModalOption('size', '${s}', this)" class="modal-size-btn min-w-[44px] px-3 py-2 text-xs font-semibold rounded-xl border transition-all ${idx === 0 ? 'border-black bg-black text-white' : 'border-zinc-200 text-zinc-700 hover:border-zinc-400'}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Simulador Rápido de Frete -->
+                        <div class="mt-6 pt-5 border-t border-zinc-100">
+                            <label class="text-xs font-bold text-zinc-700 block mb-2">Calcular Frete e Prazo</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="modalCepInput" maxlength="9" placeholder="00000-000" class="border border-zinc-200 rounded-xl px-3.5 py-2 text-sm w-40 focus:outline-none focus:border-black">
+                                <button onclick="simulateShippingModal()" class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-semibold rounded-xl transition-colors">Calcular</button>
+                            </div>
+                            <p id="modalShippingResult" class="text-xs text-zinc-500 mt-2"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="addToCart('${product.id}', modalSelection.size, modalSelection.color, 1); closeProductModal();" 
+                                class="flex-1 py-4 bg-novah-black hover:bg-zinc-800 text-white font-semibold rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            Adicionar à Sacola
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function selectModalOption(type, value, btnElement) {
+            modalSelection[type] = value;
+            if (type === 'color') {
+                document.getElementById('selectedColorLabel').textContent = value;
+                document.querySelectorAll('.modal-color-btn').forEach(b => {
+                    b.className = 'modal-color-btn px-3.5 py-2 text-xs font-medium rounded-xl border transition-all border-zinc-200 text-zinc-700 hover:border-zinc-400';
+                });
+            } else {
+                document.getElementById('selectedSizeLabel').textContent = value;
+                document.querySelectorAll('.modal-size-btn').forEach(b => {
+                    b.className = 'modal-size-btn min-w-[44px] px-3 py-2 text-xs font-semibold rounded-xl border transition-all border-zinc-200 text-zinc-700 hover:border-zinc-400';
+                });
+            }
+            btnElement.className = `modal-${type}-btn min-w-[44px] px-3.5 py-2 text-xs font-semibold rounded-xl border transition-all border-black bg-black text-white`;
+        }
+
+        function simulateShippingModal() {
+            const cep = document.getElementById('modalCepInput').value.replace(/\D/g, '');
+            const result = document.getElementById('modalShippingResult');
+            if (cep.length < 8) {
+                result.innerHTML = '<span class="text-red-500">Digite um CEP válido com 8 dígitos.</span>';
+                return;
+            }
+            result.innerHTML = `
+                <span class="text-emerald-600 font-semibold">✓ Expresso NOVAH:</span> Entrega em 2 a 4 dias úteis (Grátis acima de R$ 299).
+            `;
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * ============================================================================
+         * 8. RENDERIZAÇÃO DAS PÁGINAS (HOME, CATÁLOGO, CARRINHO, CHECKOUT, SUCESSO)
+         * ============================================================================
+         */
+
+        // --- PÁGINA 1: HOME ---
+        function renderHomePage() {
+            const featuredProducts = state.products.filter(p => p.featured).slice(0, 4);
+
+            return `
+                <div class="animate-fade-in">
+                    <!-- HERO SECTION EDITORIAL -->
+                    <section class="relative bg-novah-black text-white overflow-hidden">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                            <div class="lg:col-span-6 space-y-6 z-10">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium tracking-wide text-zinc-200">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    COLEÇÃO ESSENTIALS 2026
+                                </div>
+                                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08]">
+                                    Estética pura. <br>
+                                    <span class="text-zinc-400">Performance diária.</span>
+                                </h1>
+                                <p class="text-zinc-300 text-base sm:text-lg max-w-lg leading-relaxed">
+                                    Descubra peças minimalistas de vestuário, acessórios e tecnologia projetadas para elevar a sua rotina com sofisticação.
+                                </p>
+                                <div class="flex flex-wrap gap-4 pt-2">
+                                    <button onclick="navigateTo('catalog')" class="px-8 py-4 bg-white text-novah-black font-bold text-sm rounded-2xl hover:bg-zinc-200 transition-all flex items-center gap-2 shadow-xl">
+                                        Explorar Coleção
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="navigateTo('catalog', { filterNew: true })" class="px-8 py-4 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm rounded-2xl transition-all">
+                                        Ver Lançamentos
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-6 relative">
+                                <div class="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] shadow-2xl border border-white/10">
+                                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" 
+                                         alt="NOVAH Store Collection" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                                    <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+                                        <div>
+                                            <p class="text-xs uppercase tracking-widest text-zinc-300">Destaque da Temporada</p>
+                                            <p class="font-display font-bold text-lg">Minimalist Noir Series</p>
+                                        </div>
+                                        <span class="bg-white text-black text-xs font-bold px-3 py-1.5 rounded-full">12x Sem Juros</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BARRA DE BENEFÍCIOS -->
+                    <section class="bg-white border-b border-zinc-200">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-novah-black shrink-0">
+                                        <i data-lucide="truck" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-zinc-900">Frete Grátis</h4>
+                                        <p class="text-xs text-zinc-500">Acima de R$ 299 para todo Brasil</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-[#009EE3] shrink-0">
+                                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-zinc-900">Mercado Pago Seguro</h4>
+                                        <p class="text-xs text-zinc-500">PIX imediato ou até 12x no cartão</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-novah-black shrink-0">
+                                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-zinc-900">Troca Fácil em 30 Dias</h4>
+                                        <p class="text-xs text-zinc-500">Primeira troca 100% gratuita</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-novah-black shrink-0">
+                                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-zinc-900">Curadoria Exclusiva</h4>
+                                        <p class="text-xs text-zinc-500">Materiais premium selecionados</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CATEGORIAS EM DESTAQUE -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+                        <div class="flex items-end justify-between mb-8">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Navegue por estilo</span>
+                                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900 mt-1">Categorias</h2>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Card Moda -->
+                            <div onclick="navigateTo('catalog', { category: 'Moda' })" class="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Moda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white">
+                                    <div>
+                                        <p class="text-xs text-zinc-300">Vestuário Essencial</p>
+                                        <h3 class="font-display font-bold text-2xl">Moda</h3>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Card Tech -->
+                            <div onclick="navigateTo('catalog', { category: 'Tech' })" class="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80" alt="Tech" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white">
+                                    <div>
+                                        <p class="text-xs text-zinc-300">Áudio & Smart</p>
+                                        <h3 class="font-display font-bold text-2xl">Tech</h3>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Card Acessórios -->
+                            <div onclick="navigateTo('catalog', { category: 'Acessórios' })" class="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="Acessórios" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white">
+                                    <div>
+                                        <p class="text-xs text-zinc-300">Detalhes que marcam</p>
+                                        <h3 class="font-display font-bold text-2xl">Acessórios</h3>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MAIS VENDIDOS -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Curadoria NOVAH</span>
+                                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900 mt-1">Destaques da Semana</h2>
+                            </div>
+                            <button onclick="navigateTo('catalog')" class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:text-zinc-600 transition-colors">
+                                Ver todos os produtos <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${featuredProducts.map(renderProductCard).join('')}
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        // --- PÁGINA 2: CATÁLOGO DE PRODUTOS ---
+        function renderCatalogPage() {
+            const categories = ['Todos', 'Moda', 'Tech', 'Acessórios'];
+            
+            // Filtragem
+            let filtered = state.products.filter(p => {
+                const matchCategory = state.filters.category === 'Todos' || p.category === state.filters.category;
+                const matchSearch = p.name.toLowerCase().includes(state.filters.search.toLowerCase()) || 
+                                    p.category.toLowerCase().includes(state.filters.search.toLowerCase());
+                const matchPrice = p.price <= state.filters.maxPrice;
+                const matchNew = !state.filters.filterNew || p.isNew;
+                return matchCategory && matchSearch && matchPrice && matchNew;
+            });
+
+            // Ordenação
+            if (state.filters.sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.filters.sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.filters.sortBy === 'newest') {
+                filtered.sort((a, b) => (b.isNew === a.isNew) ? 0 : b.isNew ? 1 : -1);
+            }
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                    <!-- Cabeçalho Catálogo -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-zinc-200">
+                        <div>
+                            <nav class="text-xs text-zinc-400 mb-2 flex items-center gap-1.5">
+                                <button onclick="navigateTo('home')" class="hover:text-black">Início</button>
+                                <span>/</span>
+                                <span class="text-zinc-800 font-medium">Catálogo</span>
+                            </nav>
+                            <h1 class="font-display font-extrabold text-3xl text-zinc-900">
+                                ${state.filters.filterNew ? 'Lançamentos NOVAH' : (state.filters.category === 'Todos' ? 'Todos os Produtos' : state.filters.category)}
+                            </h1>
+                        </div>
+
+                        <!-- Ordenação -->
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-zinc-500">${filtered.length} produtos</span>
+                            <select onchange="updateCatalogFilter('sortBy', this.value)" class="bg-white border border-zinc-200 rounded-xl px-4 py-2.5 text-sm font-medium text-zinc-800 focus:outline-none focus:border-black">
+                                <option value="featured" ${state.filters.sortBy === 'featured' ? 'selected' : ''}>Destaques</option>
+                                <option value="newest" ${state.filters.sortBy === 'newest' ? 'selected' : ''}>Mais Recentes</option>
+                                <option value="price-asc" ${state.filters.sortBy === 'price-asc' ? 'selected' : ''}>Menor Preço</option>
+                                <option value="price-desc" ${state.filters.sortBy === 'price-desc' ? 'selected' : ''}>Maior Preço</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Filtros -->
+                    <div class="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Pills de Categoria -->
+                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                            ${categories.map(cat => `
+                                <button onclick="updateCatalogFilter('category', '${cat}')" 
+                                        class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${state.filters.category === cat && !state.filters.filterNew ? 'bg-novah-black text-white shadow-sm' : 'bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400'}">
+                                    ${cat}
+                                </button>
+                            `).join('')}
+                            <button onclick="updateCatalogFilter('filterNew', ${!state.filters.filterNew})" 
+                                    class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${state.filters.filterNew ? 'bg-novah-black text-white' : 'bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400'}">
+                                ✨ Apenas Lançamentos
+                            </button>
+                        </div>
+
+                        <!-- Filtro de Preço Máximo -->
+                        <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border border-zinc-200">
+                            <span class="text-xs font-medium text-zinc-500 whitespace-nowrap">Até: <strong class="text-zinc-900">${formatBRL(state.filters.maxPrice)}</strong></span>
+                            <input type="range" min="150" max="1000" step="50" value="${state.filters.maxPrice}" 
+                                   oninput="updateCatalogFilter('maxPrice', Number(this.value))" 
+                                   class="w-32 sm:w-44 accent-black cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Grid de Produtos -->
+                    ${filtered.length > 0 ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-2">
+                            ${filtered.map(renderProductCard).join('')}
+                        </div>
+                    ` : `
+                        <div class="bg-white rounded-3xl border border-zinc-200 p-12 text-center my-8">
+                            <i data-lucide="search-x" class="w-12 h-12 text-zinc-300 mx-auto mb-3"></i>
+                            <h3 class="font-display font-bold text-lg text-zinc-900">Nenhum produto encontrado</h3>
+                            <p class="text-sm text-zinc-500 mt-1">Tente ajustar os filtros ou buscar por outro termo.</p>
+                            <button onclick="resetCatalogFilters()" class="mt-5 px-6 py-2.5 bg-novah-black text-white text-xs font-semibold rounded-xl">
+                                Limpar Filtros
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function updateCatalogFilter(key, value) {
+            if (key === 'category') state.filters.filterNew = false;
+            state.filters[key] = value;
+            renderCurrentPage();
+        }
+
+        function resetCatalogFilters() {
+            state.filters = { category: 'Todos', search: '', sortBy: 'featured', maxPrice: 1000, filterNew: false };
+            document.getElementById('desktopSearchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            renderCurrentPage();
+        }
+
+        function handleSearch(query) {
+            state.filters.search = query;
+            if (state.currentPage !== 'catalog') {
+                navigateTo('catalog', { keepFilters: true });
+            } else {
+                renderCurrentPage();
+            }
+        }
+
+        // --- PÁGINA 3: CARRINHO COMPLETO ---
+        function renderCartPage() {
+            const { subtotal, discountAmount, shipping, total, totalItems } = getCartTotals();
+
+            if (state.cart.length === 0) {
+                return `
+                    <div class="max-w-3xl mx-auto px-4 py-20 text-center animate-fade-in">
+                        <div class="w-20 h-20 bg-zinc-100 rounded-full flex items-center justify-center mx-auto mb-5 text-zinc-400">
+                            <i data-lucide="shopping-bag" class="w-10 h-10"></i>
+                        </div>
+                        <h1 class="font-display font-extrabold text-2xl text-zinc-900">Sua sacola está vazia</h1>
+                        <p class="text-zinc-500 mt-2">Você ainda não adicionou nenhum item ao seu carrinho.</p>
+                        <button onclick="navigateTo('catalog')" class="mt-6 px-8 py-3.5 bg-novah-black text-white font-semibold rounded-2xl hover:bg-zinc-800 transition-colors">
+                            Ir para o Catálogo
+                        </button>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                    <div class="flex items-center justify-between mb-8">
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900">Carrinho de Compras (${totalItems})</h1>
+                        <button onclick="clearCart()" class="text-xs font-semibold text-red-500 hover:underline flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Limpar Carrinho
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Lista de Produtos -->
+                        <div class="lg:col-span-8 space-y-4">
+                            ${state.cart.map(item => `
+                                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-zinc-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+                                    <div class="flex items-center gap-4">
+                                        <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover rounded-xl bg-zinc-100">
+                                        <div>
+                                            <h3 class="font-display font-bold text-zinc-900 text-base">${item.name}</h3>
+                                            <p class="text-xs text-zinc-500 mt-1">Tamanho: <strong>${item.size}</strong> • Cor: <strong>${item.color}</strong></p>
+                                            <p class="text-sm font-semibold text-zinc-700 mt-2">${formatBRL(item.price)} / un</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center justify-between w-full sm:w-auto gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-100">
+                                        <div class="flex items-center border border-zinc-200 rounded-xl bg-zinc-50">
+                                            <button onclick="updateItemQuantity('${item.variantKey}', -1)" class="px-3 py-1.5 text-zinc-700 hover:text-black font-bold">-</button>
+                                            <span class="px-3 text-sm font-bold">${item.quantity}</span>
+                                            <button onclick="updateItemQuantity('${item.variantKey}', 1)" class="px-3 py-1.5 text-zinc-700 hover:text-black font-bold">+</button>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="block font-display font-extrabold text-base text-zinc-900">${formatBRL(item.price * item.quantity)}</span>
+                                            <button onclick="removeFromCart('${item.variantKey}')" class="text-xs text-zinc-400 hover:text-red-500 mt-1">Remover</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Resumo do Pedido & Cupom -->
+                        <div class="lg:col-span-4">
+                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-6 sticky top-24">
+                                <h2 class="font-display font-bold text-lg text-zinc-900">Resumo do Pedido</h2>
+
+                                <!-- Cupom -->
+                                <div>
+                                    <label class="text-xs font-semibold text-zinc-600 block mb-2">Cupom de Desconto</label>
+                                    ${state.coupon ? `
+                                        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2.5 rounded-xl text-xs font-semibold">
+                                            <span>Cupom aplicado: ${state.coupon}</span>
+                                            <button onclick="removeCoupon()" class="text-emerald-900 hover:underline">Remover</button>
+                                        </div>
+                                    ` : `
+                                        <div class="flex gap-2">
+                                            <input type="text" id="cartPageCouponInput" placeholder="Ex: NOVAH10" class="flex-1 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:border-black">
+                                            <button onclick="applyCoupon('cartPageCouponInput')" class="px-4 py-2.5 bg-zinc-900 text-white text-xs font-semibold rounded-xl hover:bg-zinc-700">Aplicar</button>
+                                        </div>
+                                    `}
+                                </div>
+
+                                <div class="space-y-3 text-sm border-t border-zinc-100 pt-4">
+                                    <div class="flex justify-between text-zinc-600">
+                                        <span>Subtotal</span>
+                                        <span>${formatBRL(subtotal)}</span>
+                                    </div>
+                                    ${discountAmount > 0 ? `
+                                    <div class="flex justify-between text-emerald-600 font-medium">
+                                        <span>Desconto</span>
+                                        <span>-${formatBRL(discountAmount)}</span>
+                                    </div>` : ''}
+                                    <div class="flex justify-between text-zinc-600">
+                                        <span>Frete Estimado</span>
+                                        <span>${shipping === 0 ? '<span class="text-emerald-600 font-semibold">Grátis</span>' : formatBRL(shipping)}</span>
+                                    </div>
+                                    <div class="flex justify-between text-lg font-display font-extrabold text-zinc-900 pt-3 border-t border-zinc-200">
+                                        <span>Total</span>
+                                        <span>${formatBRL(total)}</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-400 text-right">ou em até 12x de ${formatBRL(total / 12)}</p>
+                                </div>
+
+                                <button onclick="navigateTo('checkout')" class="w-full py-4 bg-novah-black hover:bg-zinc-800 text-white font-bold rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg">
+                                    <span>Ir para o Pagamento</span>
+                                    <i data-lucide="lock" class="w-4 h-4"></i>
+                                </button>
+
+                                <div class="flex items-center justify-center gap-2 text-xs text-zinc-400 pt-1">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-[#009EE3]"></i>
+                                    <span>Ambiente protegido por Mercado Pago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- PÁGINA 4: CHECKOUT TRANSPARENTE MERCADO PAGO ---
+        function renderCheckoutPage() {
+            const { subtotal, discountAmount, shipping, total } = getCartTotals();
+            const pixTotal = total * 0.95; // 5% de desconto adicional no PIX
+            const method = state.checkout.paymentMethod;
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                    <!-- Header Checkout -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200 mb-8">
+                        <div>
+                            <button onclick="navigateTo('cart')" class="text-xs font-semibold text-zinc-500 hover:text-black flex items-center gap-1 mb-2">
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar ao Carrinho
+                            </button>
+                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-900">Finalizar Pedido</h1>
+                        </div>
+                        <div class="flex items-center gap-2 bg-sky-50 border border-sky-100 px-4 py-2 rounded-2xl">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#009EE3]"></div>
+                            <span class="text-xs font-bold text-[#007EB5]">Checkout Transparente Mercado Pago</span>
+                        </div>
+                    </div>
+
+                    <form id="checkoutForm" onsubmit="submitCheckoutOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        
+                        <!-- COLUNA ESQUERDA: DADOS DO CLIENTE + ENTREGA + PAGAMENTO -->
+                        <div class="lg:col-span-7 space-y-6">
+                            
+                            <!-- Bloco 1: Identificação -->
+                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-4">
+                                <div class="flex items-center gap-2.5 mb-2">
+                                    <span class="w-7 h-7 rounded-full bg-novah-black text-white text-xs font-bold flex items-center justify-center">1</span>
+                                    <h2 class="font-display font-bold text-lg text-zinc-900">Dados Pessoais</h2>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Nome Completo *</label>
+                                        <input type="text" required placeholder="Ex: Lucas Mendes" value="${state.checkout.customer.name}"
+                                               onchange="state.checkout.customer.name = this.value"
+                                               class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">E-mail (para comprovante) *</label>
+                                        <input type="email" required placeholder="lucas@email.com" value="${state.checkout.customer.email}"
+                                               onchange="state.checkout.customer.email = this.value"
+                                               class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">CPF (obrigatório Mercado Pago) *</label>
+                                        <input type="text" required maxlength="14" placeholder="000.000.000-00" value="${state.checkout.customer.cpf}"
+                                               oninput="maskCPF(this); state.checkout.customer.cpf = this.value"
+                                               class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloco 2: Endereço de Entrega -->
+                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-4">
+                                <div class="flex items-center gap-2.5 mb-2">
+                                    <span class="w-7 h-7 rounded-full bg-novah-black text-white text-xs font-bold flex items-center justify-center">2</span>
+                                    <h2 class="font-display font-bold text-lg text-zinc-900">Endereço de Entrega</h2>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">CEP *</label>
+                                        <input type="text" id="checkoutCep" required maxlength="9" placeholder="00000-000" value="${state.checkout.customer.cep}"
+                                               oninput="autoFillAddressByCep(this.value)"
+                                               class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black">
+                                    </div>
+                                    <div class="sm:col-span-4">
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Rua / Avenida *</label>
+                                        <input type="text" id="checkoutStreet" required placeholder="Av. Paulista" value="${state.checkout.customer.street}"
+                                               onchange="state.checkout.customer.street = this.value"
+                                               class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Número *</label>
+                                        <input type="text" required placeholder="1000" value="${state.checkout.customer.number}"
+                                               onchange="state.checkout.customer.number = this.value"
+                                               class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black">
+                                    </div>
+                                    <div class="sm:col-span-3">
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Cidade *</label>
+                                        <input type="text" id="checkoutCity" required placeholder="São Paulo" value="${state.checkout.customer.city}"
+                                               onchange="state.checkout.customer.city = this.value"
+                                               class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black">
+                                    </div>
+                                    <div class="sm:col-span-1">
+                                        <label class="block text-xs font-semibold text-zinc-700 mb-1.5">UF *</label>
+                                        <input type="text" id="checkoutState" required maxlength="2" placeholder="SP" value="${state.checkout.customer.state}"
+                                               onchange="state.checkout.customer.state = this.value"
+                                               class="w-full border border-zinc-200 rounded-xl px-3 py-3 text-sm uppercase focus:outline-none focus:border-black">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloco 3: Pagamento Mercado Pago -->
+                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-full bg-[#009EE3] text-white text-xs font-bold flex items-center justify-center">3</span>
+                                        <h2 class="font-display font-bold text-lg text-zinc-900">Pagamento via Mercado Pago</h2>
+                                    </div>
+                                    <span class="text-xs font-semibold text-[#009EE3]">Criptografia SSL</span>
+                                </div>
+
+                                <!-- Seletor de Abas (PIX / Cartão / Boleto) -->
+                                <div class="grid grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="selectPaymentMethod('pix')" 
+                                            class="p-3.5 rounded-2xl border text-left transition-all ${method === 'pix' ? 'border-[#009EE3] bg-sky-50/70 ring-1 ring-[#009EE3]' : 'border-zinc-200 hover:border-zinc-300'}">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <i data-lucide="qr-code" class="w-5 h-5 ${method === 'pix' ? 'text-[#009EE3]' : 'text-zinc-500'}"></i>
+                                            <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">-5%</span>
+                                        </div>
+                                        <span class="block text-xs font-bold text-zinc-900">PIX</span>
+                                        <span class="block text-[11px] text-zinc-500">Aprovação na hora</span>
+                                    </button>
+
+                                    <button type="button" onclick="selectPaymentMethod('credit_card')" 
+                                            class="p-3.5 rounded-2xl border text-left transition-all ${method === 'credit_card' ? 'border-[#009EE3] bg-sky-50/70 ring-1 ring-[#009EE3]' : 'border-zinc-200 hover:border-zinc-300'}">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <i data-lucide="credit-card" class="w-5 h-5 ${method === 'credit_card' ? 'text-[#009EE3]' : 'text-zinc-500'}"></i>
+                                        </div>
+                                        <span class="block text-xs font-bold text-zinc-900">Cartão</span>
+                                        <span class="block text-[11px] text-zinc-500">Até 12x s/ juros</span>
+                                    </button>
+
+                                    <button type="button" onclick="selectPaymentMethod('boleto')" 
+                                            class="p-3.5 rounded-2xl border text-left transition-all ${method === 'boleto' ? 'border-[#009EE3] bg-sky-50/70 ring-1 ring-[#009EE3]' : 'border-zinc-200 hover:border-zinc-300'}">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <i data-lucide="barcode" class="w-5 h-5 ${method === 'boleto' ? 'text-[#009EE3]' : 'text-zinc-500'}"></i>
+                                        </div>
+                                        <span class="block text-xs font-bold text-zinc-900">Boleto</span>
+                                        <span class="block text-[11px] text-zinc-500">1 a 2 dias úteis</span>
+                                    </button>
+                                </div>
+
+                                <!-- CONTEÚDO DA ABA SELECIONADA -->
+                                ${method === 'pix' ? `
+                                    <div class="bg-zinc-50 rounded-2xl p-5 border border-zinc-200/70 space-y-4">
+                                        <div class="flex flex-col sm:flex-row items-center gap-5">
+                                            <!-- QR Code SVG Simulado -->
+                                            <div class="bg-white p-3 rounded-2xl border border-zinc-200 shadow-2xs shrink-0">
+                                                <svg class="w-28 h-28 text-zinc-900" viewBox="0 0 100 100" fill="currentColor">
+                                                    <rect x="10" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                                                    <rect x="17" y="17" width="11" height="11"/>
+                                                    <rect x="65" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                                                    <rect x="72" y="17" width="11" height="11"/>
+                                                    <rect x="10" y="65" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                                                    <rect x="17" y="72" width="11" height="11"/>
+                                                    <rect x="45" y="12" width="8" height="8"/><rect x="45" y="28" width="8" height="14"/>
+                                                    <rect x="12" y="45" width="14" height="8"/><rect x="35" y="45" width="18" height="8"/>
+                                                    <rect x="62" y="45" width="10" height="18"/><rect x="80" y="48" width="10" height="10"/>
+                                                    <rect x="45" y="68" width="12" height="12"/><rect x="65" y="72" width="22" height="8"/>
+                                                    <rect x="48" y="85" width="18" height="6"/>
+                                                </svg>
+                                            </div>
+                                            <div class="space-y-2 text-center sm:text-left">
+                                                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                                                    5% de Desconto Aplicado: ${formatBRL(pixTotal)}
+                                                </span>
+                                                <h4 class="font-bold text-sm text-zinc-900">Pagamento Instantâneo via PIX</h4>
+                                                <p class="text-xs text-zinc-500 leading-relaxed">
+                                                    Ao clicar em finalizar, geraremos seu código PIX oficial via Mercado Pago. A liberação do envio é imediata após o pagamento.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                ${method === 'credit_card' ? `
+                                    <div class="space-y-5">
+                                        <!-- Cartão Virtual Interativo -->
+                                        <div class="credit-card-bg text-white p-6 rounded-2xl shadow-xl max-w-sm mx-auto relative overflow-hidden">
+                                            <div class="flex justify-between items-center mb-6">
+                                                <span class="text-xs uppercase tracking-widest text-zinc-400 font-semibold">NOVAH Card</span>
+                                                <span id="cardBrandBadge" class="text-xs font-bold bg-white/15 px-2.5 py-1 rounded">VISA / MASTER</span>
+                                            </div>
+                                            <p id="previewCardNumber" class="font-mono text-lg sm:text-xl tracking-widest mb-6">•••• •••• •••• ••••</p>
+                                            <div class="flex justify-between items-end text-xs">
+                                                <div>
+                                                    <span class="block text-[10px] text-zinc-400 uppercase">Titular</span>
+                                                    <span id="previewCardHolder" class="font-semibold uppercase tracking-wide">NOME NO CARTÃO</span>
+                                                </div>
+                                                <div>
+                                                    <span class="block text-[10px] text-zinc-400 uppercase">Validade</span>
+                                                    <span id="previewCardExpiry" class="font-mono font-semibold">MM/AA</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Campos do Cartão (Mapeados para Mercado Pago SDK) -->
+                                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                                            <div class="sm:col-span-4">
+                                                <label class="block text-xs font-semibold text-zinc-700 mb-1">Número do Cartão *</label>
+                                                <input type="text" required maxlength="19" placeholder="0000 0000 0000 0000"
+                                                       oninput="updateCardPreview('number', this.value)"
+                                                       class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:border-black">
+                                            </div>
+                                            <div class="sm:col-span-4">
+                                                <label class="block text-xs font-semibold text-zinc-700 mb-1">Nome Impresso no Cartão *</label>
+                                                <input type="text" required placeholder="COMO ESTÁ NO CARTÃO"
+                                                       oninput="updateCardPreview('holder', this.value)"
+                                                       class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm uppercase focus:outline-none focus:border-black">
+                                            </div>
+                                            <div class="sm:col-span-2">
+                                                <label class="block text-xs font-semibold text-zinc-700 mb-1">Validade (MM/AA) *</label>
+                                                <input type="text" required maxlength="5" placeholder="12/30"
+                                                       oninput="updateCardPreview('expiry', this.value)"
+                                                       class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:border-black">
+                                            </div>
+                                            <div class="sm:col-span-2">
+                                                <label class="block text-xs font-semibold text-zinc-700 mb-1">CVV *</label>
+                                                <input type="text" required maxlength="4" placeholder="123"
+                                                       class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:border-black">
+                                            </div>
+                                            <div class="sm:col-span-4">
+                                                <label class="block text-xs font-semibold text-zinc-700 mb-1">Parcelamento (Mercado Pago)</label>
+                                                <select onchange="state.checkout.installments = Number(this.value)" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm font-medium bg-white focus:outline-none focus:border-black">
+                                                    ${[1,2,3,4,5,6,10,12].map(n => `
+                                                        <option value="${n}">${n}x de ${formatBRL(total / n)} sem juros (${formatBRL(total)})</option>
+                                                    `).join('')}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                ${method === 'boleto' ? `
+                                    <div class="bg-zinc-50 rounded-2xl p-5 border border-zinc-200/70 space-y-3">
+                                        <div class="flex items-center gap-3">
+                                            <i data-lucide="file-text" class="w-6 h-6 text-zinc-700"></i>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-zinc-900">Boleto Bancário Registrado</h4>
+                                                <p class="text-xs text-zinc-500">Vencimento em 3 dias úteis. Compensação em até 48h.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- COLUNA DIREITA: RESUMO FIXO -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white p-6 rounded-3xl border border-zinc-200/80 space-y-5 sticky top-24">
+                                <h3 class="font-display font-bold text-lg text-zinc-900">Resumo da Compra</h3>
+
+                                <div class="max-h-64 overflow-y-auto space-y-3 pr-1">
+                                    ${state.cart.map(item => `
+                                        <div class="flex items-center justify-between gap-3 text-sm">
+                                            <div class="flex items-center gap-3">
+                                                <img src="${item.image}" class="w-12 h-14 object-cover rounded-lg bg-zinc-100">
+                                                <div>
+                                                    <p class="font-semibold text-zinc-900 line-clamp-1">${item.name}</p>
+                                                    <p class="text-xs text-zinc-500">Qtd: ${item.quantity} • ${item.size}</p>
+                                                </div>
+                                            </div>
+                                            <span class="font-bold text-zinc-900 shrink-0">${formatBRL(item.price * item.quantity)}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <div class="border-t border-zinc-100 pt-4 space-y-2.5 text-sm">
+                                    <div class="flex justify-between text-zinc-500">
+                                        <span>Subtotal</span>
+                                        <span>${formatBRL(subtotal)}</span>
+                                    </div>
+                                    ${discountAmount > 0 ? `
+                                    <div class="flex justify-between text-emerald-600 font-medium">
+                                        <span>Cupom (${state.coupon})</span>
+                                        <span>-${formatBRL(discountAmount)}</span>
+                                    </div>` : ''}
+                                    <div class="flex justify-between text-zinc-500">
+                                        <span>Entrega</span>
+                                        <span>${shipping === 0 ? '<span class="text-emerald-600 font-semibold">Grátis</span>' : formatBRL(shipping)}</span>
+                                    </div>
+                                    ${method === 'pix' ? `
+                                    <div class="flex justify-between text-emerald-600 font-medium">
+                                        <span>Desconto PIX (5%)</span>
+                                        <span>-${formatBRL(total * 0.05)}</span>
+                                    </div>` : ''}
+
+                                    <div class="flex justify-between text-xl font-display font-extrabold text-zinc-900 pt-3 border-t border-zinc-200">
+                                        <span>Total a Pagar</span>
+                                        <span>${formatBRL(method === 'pix' ? pixTotal : total)}</span>
+                                    </div>
+                                </div>
+
+                                <button type="submit" id="btnSubmitOrder" class="w-full py-4 bg-[#009EE3] hover:bg-[#007EB5] text-white font-bold rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-sky-500/20">
+                                    <i data-lucide="lock" class="w-4 h-4"></i>
+                                    <span>Confirmar e Pagar Agora</span>
+                                </button>
+
+                                <p class="text-[11px] text-center text-zinc-400">
+                                    Ao finalizar, você concorda com os Termos de Uso da NOVAH Store. Pagamento processado com segurança pelo Mercado Pago.
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function selectPaymentMethod(method) {
+            state.checkout.paymentMethod = method;
+            renderCurrentPage();
+        }
+
+        // Máscaras e Interatividade do Checkout
+        function maskCPF(input) {
+            let v = input.value.replace(/\D/g, '');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            input.value = v;
+        }
+
+        async function autoFillAddressByCep(cepValue) {
+            const cleanCep = cepValue.replace(/\D/g, '');
+            state.checkout.customer.cep = cepValue;
+            if (cleanCep.length === 8) {
+                try {
+                    const res = await fetch(`https://viacep.com.br/ws/${cleanCep}/json/`);
+                    const data = await res.json();
+                    if (!data.erro) {
+                        document.getElementById('checkoutStreet').value = data.logradouro || '';
+                        document.getElementById('checkoutCity').value = data.localidade || '';
+                        document.getElementById('checkoutState').value = data.uf || '';
+                        state.checkout.customer.street = data.logradouro || '';
+                        state.checkout.customer.city = data.localidade || '';
+                        state.checkout.customer.state = data.uf || '';
+                        showToast('Endereço preenchido via CEP!', 'success');
+                    }
+                } catch (e) {
+                    // Fallback silencioso caso offline
+                }
+            }
+        }
+
+        function updateCardPreview(field, value) {
+            if (field === 'number') {
+                const digits = value.replace(/\D/g, '').substring(0, 16);
+                const formatted = digits.replace(/(.{4})/g, '$1 ').trim();
+                document.getElementById('previewCardNumber').textContent = formatted || '•••• •••• •••• ••••';
+                
+                const badge = document.getElementById('cardBrandBadge');
+                if (digits.startsWith('4')) badge.textContent = 'VISA';
+                else if (digits.startsWith('5')) badge.textContent = 'MASTERCARD';
+                else if (digits.startsWith('3')) badge.textContent = 'AMEX';
+                else badge.textContent = 'CARTÃO';
+            }
+            if (field === 'holder') {
+                document.getElementById('previewCardHolder').textContent = value || 'NOME NO CARTÃO';
+            }
+            if (field === 'expiry') {
+                document.getElementById('previewCardExpiry').textContent = value || 'MM/AA';
+            }
+        }
+
+        // Envio do Pedido para o Processador Mercado Pago
+        async function submitCheckoutOrder(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnSubmitOrder');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span> Processando no Mercado Pago...`;
+
+            const { total } = getCartTotals();
+            const finalAmount = state.checkout.paymentMethod === 'pix' ? total * 0.95 : total;
+
+            // Estrutura oficial esperada por um backend integrado ao Mercado Pago
+            const orderPayload = {
+                transaction_amount: Number(finalAmount.toFixed(2)),
+                description: `Pedido NOVAH Store (${state.cart.length} itens)`,
+                payment_method_id: state.checkout.paymentMethod,
+                installments: state.checkout.installments,
+                payer: {
+                    email: state.checkout.customer.email,
+                    first_name: state.checkout.customer.name.split(' ')[0],
+                    last_name: state.checkout.customer.name.split(' ').slice(1).join(' ') || 'Cliente',
+                    identification: {
+                        type: 'CPF',
+                        number: state.checkout.customer.cpf.replace(/\D/g, '')
+                    }
+                },
+                items: state.cart,
+                shipping_address: state.checkout.customer
+            };
+
+            const mpResponse = await processTransparentPayment(orderPayload);
+
+            state.lastOrder = {
+                ...mpResponse,
+                amount: finalAmount,
+                method: state.checkout.paymentMethod,
+                customer: { ...state.checkout.customer },
+                items: [...state.cart],
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+
+            // Limpa carrinho após finalizar
+            clearCart();
+            navigateTo('order-success');
+        }
+
+        // --- PÁGINA 5: CONFIRMAÇÃO DE PEDIDO ---
+        function renderOrderSuccessPage() {
+            const order = state.lastOrder;
+            if (!order) {
+                navigateTo('home');
+                return '';
+            }
+
+            const pixCode = order.point_of_interaction?.transaction_data?.qr_code || '';
+
+            return `
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 py-14 animate-fade-in">
+                    <div class="bg-white rounded-3xl border border-zinc-200 p-8 sm:p-10 text-center shadow-sm space-y-6">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Pedido Registrado</span>
+                            <h1 class="font-display font-extrabold text-3xl text-zinc-900 mt-1">Obrigado pela compra, ${order.customer.name.split(' ')[0]}!</h1>
+                            <p class="text-sm text-zinc-500 mt-2">
+                                Pedido <strong>#${order.order_number}</strong> • ID Transação Mercado Pago: <span class="font-mono text-xs bg-zinc-100 px-2 py-0.5 rounded">${order.id}</span>
+                            </p>
+                        </div>
+
+                        ${order.method === 'pix' ? `
+                            <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-6 text-left space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-[#007EB5] uppercase">Aguardando Pagamento PIX</span>
+                                    <span class="font-display font-extrabold text-lg text-zinc-900">${formatBRL(order.amount)}</span>
+                                </div>
+                                <p class="text-xs text-zinc-600">Copie o código PIX abaixo e cole no aplicativo do seu banco para aprovar seu pedido instantaneamente:</p>
+                                <div class="flex gap-2">
+                                    <input type="text" id="pixCopyCodeInput" readonly value="${pixCode}" class="flex-1 bg-white border border-zinc-200 rounded-xl px-3 py-2.5 text-xs font-mono text-zinc-600">
+                                    <button onclick="copyPixCode()" class="px-4 py-2.5 bg-[#009EE3] hover:bg-[#007EB5] text-white text-xs font-bold rounded-xl shrink-0 flex items-center gap-1.5">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar PIX
+                                    </button>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm text-emerald-800">
+                                <strong>Pagamento Confirmado!</strong> Já enviamos a confirmação e o código de rastreio para <strong>${order.customer.email}</strong>.
+                            </div>
+                        `}
+
+                        <div class="border-t border-zinc-100 pt-6 text-left space-y-3 text-sm">
+                            <h3 class="font-bold text-zinc-900">Resumo da Entrega</h3>
+                            <p class="text-zinc-600 text-xs">
+                                ${order.customer.street}, ${order.customer.number} — ${order.customer.city}/${order.customer.state} (CEP: ${order.customer.cep})
+                            </p>
+                        </div>
+
+                        <div class="pt-4">
+                            <button onclick="navigateTo('home')" class="px-8 py-4 bg-novah-black hover:bg-zinc-800 text-white font-bold text-sm rounded-2xl transition-colors">
+                                Continuar Navegando na Loja
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyPixCode() {
+            const input = document.getElementById('pixCopyCodeInput');
+            input.select();
+            document.execCommand('copy');
+            showToast('Código PIX Copia e Cola copiado!', 'success');
+        }
+
+        // --- PÁGINA 6: SOBRE A MARCA ---
+        function renderAboutPage() {
+            return `
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 animate-fade-in space-y-10">
+                    <div class="text-center space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Nossa Essência</span>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-zinc-900">Menos ruído. Mais propósito.</h1>
+                        <p class="text-zinc-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                            A NOVAH Store nasceu com a missão de unir design atemporal, materiais duráveis e uma experiência de compra digital rápida, transparente e segura.
+                        </p>
+                    </div>
+                    <div class="rounded-3xl overflow-hidden aspect-[16/8] shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Studio NOVAH" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * 9. CONTROLES DE DRAWERS, MENU MOBILE E NOTIFICAÇÕES TOAST
+         * ============================================================================
+         */
+        function toggleCartDrawer(open) {
+            const overlay = document.getElementById('cartDrawerOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            if (open) {
+                updateCartUI();
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobileMenuOverlay');
+            const drawer = document.getElementById('mobileMenuDrawer');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('-translate-x-full'), 10);
+            } else {
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleMobileSearch() {
+            const bar = document.getElementById('mobileSearchBar');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('mobileSearchInput').focus();
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgColors = {
+                success: 'bg-novah-black text-white',
+                info: 'bg-zinc-800 text-white',
+                error: 'bg-rose-600 text-white'
+            };
+
+            toast.className = `${bgColors[type] || bgColors.success} px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Inicialização da Loja
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchProductsFromDB();
+            updateCartUI();
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
